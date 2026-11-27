@@ -1371,9 +1371,9 @@ export const PHOTOS = [
 
 export const PLAN = {
   "view": {
-    "x": -51.7,
+    "x": -56.7,
     "y": -73.1,
-    "w": 65.5,
+    "w": 75.5,
     "h": 79.5
   },
   "shapes": [
