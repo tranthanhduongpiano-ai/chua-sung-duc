@@ -8,6 +8,7 @@ import cv2 as cv
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+sys.stdout.reconfigure(encoding="utf-8")
 url, out = sys.argv[1], sys.argv[2]
 enc = cv.QRCodeEncoder.create(cv.QRCodeEncoder_Params())
 qr = enc.encode(url)  # ma tran 0/255, mỗi ô 1 px, đã có lề 4 ô
@@ -46,7 +47,7 @@ def font(paths, sz):
     return ImageFont.load_default()
 
 
-serif = ["C:/Windows/Fonts/georgiab.ttf", "C:/Windows/Fonts/timesbd.ttf"]
+serif = ["C:/Windows/Fonts/timesbd.ttf", "C:/Windows/Fonts/cambriab.ttf"]  # Georgia thiếu chữ Ứ
 sans = ["C:/Windows/Fonts/segoeui.ttf", "C:/Windows/Fonts/arial.ttf"]
 t1 = "CHÙA SÙNG ĐỨC"
 t2 = "Quét mã để xem giới thiệu và tham quan 360°"

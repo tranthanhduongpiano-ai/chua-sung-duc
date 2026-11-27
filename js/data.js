@@ -161,8 +161,8 @@ export const SCENES = [
     "thumb": "assets/pano/d16-thumb.jpg",
     "desc": "Điểm đứng trên đường Số 3, trước cổng chùa. Cổng tam quan có biển \"Sùng Đức Tự\", hai trụ đề câu đối chữ Hán, hai bên là tượng nhân sư.",
     "plan": {
-      "x": -2.51,
-      "y": -2.16,
+      "x": -2.52,
+      "y": -2.17,
       "offset": -0.7
     },
     "start": {
@@ -191,8 +191,8 @@ export const SCENES = [
     "thumb": "assets/pano/d20-thumb.jpg",
     "desc": "Đứng giữa hai trụ cổng tam quan. Phía trên là biển tên chùa; trụ cổng đề câu đối bằng chữ Quốc ngữ, phía ngoài là đường Số 3.",
     "plan": {
-      "x": -4.13,
-      "y": 8.55,
+      "x": -4.16,
+      "y": 8.62,
       "offset": 149.4
     },
     "start": {
@@ -202,7 +202,7 @@ export const SCENES = [
     "links": [
       {
         "to": "d19",
-        "yaw": -101.7
+        "yaw": -101.6
       },
       {
         "to": "d16",
@@ -210,7 +210,7 @@ export const SCENES = [
       },
       {
         "to": "d17",
-        "yaw": -143.1
+        "yaw": -142.9
       }
     ],
     "spots": [
@@ -229,8 +229,8 @@ export const SCENES = [
     "thumb": "assets/pano/d19-thumb.jpg",
     "desc": "Ngay phía trong cổng. Hai cánh cổng sắt mạ vàng mở vào sân; trụ cổng đề câu đối chữ Quốc ngữ. Bên trái là tượng Bồ Tát cưỡi voi và miếu Ngũ Hành.",
     "plan": {
-      "x": -0.7,
-      "y": 11.68,
+      "x": -0.89,
+      "y": 11.58,
       "offset": -175.5
     },
     "start": {
@@ -240,11 +240,11 @@ export const SCENES = [
     "links": [
       {
         "to": "d20",
-        "yaw": 43.2
+        "yaw": 43.3
       },
       {
         "to": "d17",
-        "yaw": 163.1
+        "yaw": 164.2
       },
       {
         "to": "d18",
@@ -252,7 +252,7 @@ export const SCENES = [
       },
       {
         "to": "d16",
-        "yaw": 3.0
+        "yaw": 2.3
       }
     ],
     "spots": [
@@ -281,8 +281,8 @@ export const SCENES = [
     "thumb": "assets/pano/d17-thumb.jpg",
     "desc": "Sân lát đá rộng ngay sau cổng. Bên trái là cây cổ thụ với hàng cờ Phật giáo; bên phải là miếu Ngũ Hành và tượng Bồ Tát cưỡi voi; cổng tam quan ở sau lưng.",
     "plan": {
-      "x": -2.74,
-      "y": 21.02,
+      "x": -2.76,
+      "y": 20.9,
       "offset": 1.6
     },
     "start": {
@@ -292,19 +292,19 @@ export const SCENES = [
     "links": [
       {
         "to": "d18",
-        "yaw": 103.2
+        "yaw": 102.5
       },
       {
         "to": "d19",
-        "yaw": 166.0
+        "yaw": 167.1
       },
       {
         "to": "d29",
-        "yaw": 21.2
+        "yaw": 23.6
       },
       {
         "to": "d21",
-        "yaw": -80.1
+        "yaw": -79.6
       }
     ],
     "spots": [
@@ -338,8 +338,8 @@ export const SCENES = [
     "thumb": "assets/pano/d18-thumb.jpg",
     "desc": "Trước miếu Ngũ Hành ở góc sân trước. Bên phải là tượng Bồ Tát cưỡi voi và cổng tam quan; bên trái là bức tranh tường và các chậu cây cảnh.",
     "plan": {
-      "x": 6.2,
-      "y": 18.66,
+      "x": 6.1,
+      "y": 18.68,
       "offset": 76.8
     },
     "start": {
@@ -349,7 +349,7 @@ export const SCENES = [
     "links": [
       {
         "to": "d17",
-        "yaw": -152.0
+        "yaw": -152.7
       },
       {
         "to": "d19",
@@ -382,8 +382,8 @@ export const SCENES = [
     "thumb": "assets/pano/d29-thumb.jpg",
     "desc": "Sân lát đá ở phía bên phải khuôn viên. Phía trước là lầu trống, xa hơn là tượng Quan Thế Âm; sau lưng, sát tường rào là tượng Phật nằm trước bức tranh tường.",
     "plan": {
-      "x": 6.76,
-      "y": 43.66,
+      "x": 7.44,
+      "y": 42.54,
       "offset": 0.6
     },
     "start": {
@@ -393,15 +393,15 @@ export const SCENES = [
     "links": [
       {
         "to": "d32",
-        "yaw": -15.0
+        "yaw": -14.7
       },
       {
         "to": "d44",
-        "yaw": -61.3
+        "yaw": -60.0
       },
       {
         "to": "d17",
-        "yaw": -157.8
+        "yaw": -155.4
       }
     ],
     "spots": [
@@ -425,8 +425,8 @@ export const SCENES = [
     "thumb": "assets/pano/d44-thumb.jpg",
     "desc": "Trước tượng Quan Thế Âm giữa vườn hoa, nhìn thẳng về chánh điện. Hai bên là lầu chuông và lầu trống.",
     "plan": {
-      "x": -2.76,
-      "y": 49.0,
+      "x": -2.92,
+      "y": 48.66,
       "offset": 1.1
     },
     "start": {
@@ -436,19 +436,19 @@ export const SCENES = [
     "links": [
       {
         "to": "d33a",
-        "yaw": 5.0
+        "yaw": 5.2
       },
       {
         "to": "d33b",
-        "yaw": -59.9
+        "yaw": -63.4
       },
       {
         "to": "d32",
-        "yaw": 55.6
+        "yaw": 55.3
       },
       {
         "to": "d29",
-        "yaw": 118.2
+        "yaw": 119.5
       }
     ],
     "spots": [
@@ -477,8 +477,8 @@ export const SCENES = [
     "thumb": "assets/pano/d33a-thumb.jpg",
     "desc": "Giữa sân trước chánh điện, sau lư hương đá. Bên trái là lầu chuông, bên phải là lầu trống, sau lưng là tượng Quan Thế Âm.",
     "plan": {
-      "x": -1.93,
-      "y": 56.67,
+      "x": -1.99,
+      "y": 57.1,
       "offset": -0.7
     },
     "start": {
@@ -488,19 +488,19 @@ export const SCENES = [
     "links": [
       {
         "to": "d32",
-        "yaw": 117.4
+        "yaw": 117.9
       },
       {
         "to": "d44",
-        "yaw": -173.2
+        "yaw": -173.0
       },
       {
         "to": "d31",
-        "yaw": 80.7
+        "yaw": 82.2
       },
       {
         "to": "d33b",
-        "yaw": -114.7
+        "yaw": -114.9
       }
     ],
     "spots": [
@@ -539,8 +539,8 @@ export const SCENES = [
     "thumb": "assets/pano/d33b-thumb.jpg",
     "desc": "Cạnh lầu chuông, phía trái sân trước chánh điện. Sau lưng là đại hồng chung treo trong lầu; phía trước bên phải là bậc cấp chánh điện và tượng Quan Thế Âm.",
     "plan": {
-      "x": -9.49,
-      "y": 53.08,
+      "x": -10.88,
+      "y": 52.84,
       "offset": -0.6
     },
     "start": {
@@ -550,11 +550,15 @@ export const SCENES = [
     "links": [
       {
         "to": "d44",
-        "yaw": 121.8
+        "yaw": 118.3
       },
       {
         "to": "d33a",
-        "yaw": 65.2
+        "yaw": 65.0
+      },
+      {
+        "to": "d35",
+        "yaw": -85.1
       }
     ],
     "spots": [
@@ -583,8 +587,8 @@ export const SCENES = [
     "thumb": "assets/pano/d32-thumb.jpg",
     "desc": "Trong lầu trống. Trống lớn đặt trên giá gỗ chạm, hai chân giá tạc hình đầu thú. Từ đây nhìn ra sân trước chánh điện và cổng phụ.",
     "plan": {
-      "x": 4.21,
-      "y": 53.58,
+      "x": 4.64,
+      "y": 53.69,
       "offset": 173.3
     },
     "start": {
@@ -594,19 +598,19 @@ export const SCENES = [
     "links": [
       {
         "to": "d31",
-        "yaw": -149.2
+        "yaw": -149.1
       },
       {
         "to": "d33a",
-        "yaw": 123.4
+        "yaw": 123.9
       },
       {
         "to": "d44",
-        "yaw": 63.4
+        "yaw": 63.1
       },
       {
         "to": "d29",
-        "yaw": -7.7
+        "yaw": -7.4
       }
     ],
     "spots": [
@@ -625,8 +629,8 @@ export const SCENES = [
     "thumb": "assets/pano/d31-thumb.jpg",
     "desc": "Bên cổng phụ phía phải chùa, có hai trụ vữa và cổng sắt. Sau lưng là lầu trống, bên trái là bờ tường bên chánh điện.",
     "plan": {
-      "x": 6.25,
-      "y": 58.12,
+      "x": 6.75,
+      "y": 58.4,
       "offset": -5.5
     },
     "start": {
@@ -636,11 +640,11 @@ export const SCENES = [
     "links": [
       {
         "to": "d32",
-        "yaw": -150.4
+        "yaw": -150.3
       },
       {
         "to": "d33a",
-        "yaw": -94.5
+        "yaw": -93.0
       }
     ],
     "spots": [
@@ -664,8 +668,8 @@ export const SCENES = [
     "thumb": "assets/pano/d21-thumb.jpg",
     "desc": "Sân lát đá vụn nhiều màu dưới tán cây lớn, rải rác đèn đá và ghế đá. Phía bên phải là cây cổ thụ với hàng cờ Phật giáo.",
     "plan": {
-      "x": -25.14,
-      "y": 25.59,
+      "x": -24.68,
+      "y": 25.55,
       "offset": -70.3
     },
     "start": {
@@ -674,24 +678,24 @@ export const SCENES = [
     },
     "links": [
       {
-        "to": "d25",
-        "yaw": -70.7
+        "to": "d24",
+        "yaw": -120.9
       },
       {
-        "to": "d24",
-        "yaw": -124.6
+        "to": "d25",
+        "yaw": -68.6
       },
       {
         "to": "d22",
-        "yaw": 41.6
+        "yaw": 45.8
       },
       {
         "to": "d23",
-        "yaw": 4.4
+        "yaw": 3.9
       },
       {
         "to": "d17",
-        "yaw": 171.8
+        "yaw": 172.3
       }
     ],
     "spots": [
@@ -710,8 +714,8 @@ export const SCENES = [
     "thumb": "assets/pano/d24-thumb.jpg",
     "desc": "Giữa vòng bia đá khắc Thập chú dưới tán cây. Quanh vườn có ghế đá và các chậu cây cảnh.",
     "plan": {
-      "x": -22.51,
-      "y": 15.73,
+      "x": -22.77,
+      "y": 15.84,
       "offset": -91.5
     },
     "start": {
@@ -721,19 +725,19 @@ export const SCENES = [
     "links": [
       {
         "to": "d25",
-        "yaw": 15.2
+        "yaw": 15.0
       },
       {
         "to": "d21",
-        "yaw": 76.6
+        "yaw": 80.3
       },
       {
         "to": "d26",
-        "yaw": -62.5
+        "yaw": -63.4
       },
       {
         "to": "d28",
-        "yaw": -88.6
+        "yaw": -89.5
       }
     ],
     "spots": [
@@ -763,23 +767,19 @@ export const SCENES = [
     "links": [
       {
         "to": "d24",
-        "yaw": 107.6
+        "yaw": 107.4
       },
       {
         "to": "d21",
-        "yaw": 42.9
+        "yaw": 45.0
       },
       {
         "to": "d23",
-        "yaw": -19.8
+        "yaw": -26.9
       },
       {
         "to": "d26",
-        "yaw": 179.6
-      },
-      {
-        "to": "d22",
-        "yaw": 5.9
+        "yaw": 179.5
       }
     ],
     "spots": [
@@ -803,8 +803,8 @@ export const SCENES = [
     "thumb": "assets/pano/d28-thumb.jpg",
     "desc": "Góc vườn sát tường rào, nền lát đá vụn, có ghế đá dưới tán cây và một chòi nhỏ mái ngói.",
     "plan": {
-      "x": -22.47,
-      "y": -2.02,
+      "x": -22.45,
+      "y": -2.05,
       "offset": 150.4
     },
     "start": {
@@ -814,11 +814,11 @@ export const SCENES = [
     "links": [
       {
         "to": "d26",
-        "yaw": 136.7
+        "yaw": 136.9
       },
       {
         "to": "d24",
-        "yaw": -150.5
+        "yaw": -151.4
       }
     ],
     "spots": []
@@ -831,8 +831,8 @@ export const SCENES = [
     "thumb": "assets/pano/d26-thumb.jpg",
     "desc": "Trên sân đá giữa vườn, trước cụm tượng Phật ngồi áo đỏ và năm tượng quỳ áo vàng; quanh đó có tượng nai và tường rào trổ ô chữ Thọ.",
     "plan": {
-      "x": -30.03,
-      "y": 0.3,
+      "x": -30.02,
+      "y": 0.31,
       "offset": -133.5
     },
     "start": {
@@ -842,15 +842,15 @@ export const SCENES = [
     "links": [
       {
         "to": "d28",
-        "yaw": -119.4
+        "yaw": -119.2
       },
       {
         "to": "d24",
-        "yaw": 159.5
+        "yaw": 158.6
       },
       {
         "to": "d25",
-        "yaw": 129.2
+        "yaw": 129.1
       }
     ],
     "spots": [
@@ -869,8 +869,8 @@ export const SCENES = [
     "thumb": "assets/pano/d22-thumb.jpg",
     "desc": "Lối đi lát đá giữa vườn cây. Phía trước là bãi cỏ có hàng đài sen hồng và cụm tượng nhiều màu; bên trái là một nếp nhà gỗ.",
     "plan": {
-      "x": -30.74,
-      "y": 35.8,
+      "x": -30.51,
+      "y": 38.36,
       "offset": -16.7
     },
     "start": {
@@ -879,20 +879,24 @@ export const SCENES = [
     },
     "links": [
       {
+        "to": "d42",
+        "yaw": -62.3
+      },
+      {
         "to": "d23",
-        "yaw": -110.8
+        "yaw": -106.7
+      },
+      {
+        "to": "d39",
+        "yaw": 0.7
       },
       {
         "to": "d21",
-        "yaw": 168.0
+        "yaw": 172.2
       },
       {
-        "to": "d36",
-        "yaw": 24.9
-      },
-      {
-        "to": "d25",
-        "yaw": -161.3
+        "to": "d35",
+        "yaw": 46.8
       }
     ],
     "spots": [
@@ -911,8 +915,8 @@ export const SCENES = [
     "thumb": "assets/pano/d23-thumb.jpg",
     "desc": "Trên hiên lát gỗ của nếp nhà gỗ trong vườn. Cột gỗ kê trên chân tảng đá, cửa bàn khoa chạm hoa lá; quanh hiên là vườn cây và đèn đá.",
     "plan": {
-      "x": -37.09,
-      "y": 30.93,
+      "x": -39.88,
+      "y": 32.19,
       "offset": -100.8
     },
     "start": {
@@ -921,16 +925,20 @@ export const SCENES = [
     },
     "links": [
       {
+        "to": "d42",
+        "yaw": 123.6
+      },
+      {
         "to": "d22",
-        "yaw": 153.3
+        "yaw": 157.4
       },
       {
         "to": "d21",
-        "yaw": -145.1
+        "yaw": -145.6
       },
       {
         "to": "d25",
-        "yaw": -102.9
+        "yaw": -110.0
       }
     ],
     "spots": [
@@ -942,15 +950,166 @@ export const SCENES = [
     ]
   },
   {
-    "id": "d35",
+    "id": "d42",
     "no": 19,
+    "name": "Bên hông nhà gỗ",
+    "panorama": "assets/pano/d42.jpg",
+    "thumb": "assets/pano/d42-thumb.jpg",
+    "desc": "Lối đi lát đá vụn bên hông nếp nhà gỗ. Bên phải là hiên nhà có lan can con tiện, xa hơn là chòi nghỉ, hồ cá và lầu thờ tượng đá trắng; bên trái là hòn non bộ có tượng người phụ nữ giơ cao một tay.",
+    "plan": {
+      "x": -36.77,
+      "y": 39.58,
+      "offset": 165.9
+    },
+    "start": {
+      "yaw": 40,
+      "pitch": 6
+    },
+    "links": [
+      {
+        "to": "d22",
+        "yaw": -64.9
+      },
+      {
+        "to": "d40",
+        "yaw": 158.1
+      },
+      {
+        "to": "d23",
+        "yaw": 36.9
+      },
+      {
+        "to": "d39",
+        "yaw": -152.3
+      }
+    ],
+    "spots": [
+      {
+        "id": "nha-go",
+        "yaw": 55,
+        "pitch": 12
+      },
+      {
+        "id": "lau-luc-giac",
+        "yaw": 160,
+        "pitch": 16
+      }
+    ]
+  },
+  {
+    "id": "d40",
+    "no": 20,
+    "name": "Bên hồ cá",
+    "panorama": "assets/pano/d40.jpg",
+    "thumb": "assets/pano/d40-thumb.jpg",
+    "desc": "Bên bờ hồ cá kè đá, lối bước đá dẫn qua mặt nước tới chòi nghỉ mái ngói. Bên trái là nếp nhà gỗ có lan can con tiện, bên phải là lầu thờ tượng đá trắng.",
+    "plan": {
+      "x": -41.39,
+      "y": 45.93,
+      "offset": -103.2
+    },
+    "start": {
+      "yaw": -20,
+      "pitch": -4
+    },
+    "links": [
+      {
+        "to": "d42",
+        "yaw": -112.8
+      },
+      {
+        "to": "d39",
+        "yaw": 159.7
+      },
+      {
+        "to": "d37",
+        "yaw": 120.5
+      }
+    ],
+    "spots": [
+      {
+        "id": "ho-ca",
+        "yaw": -20,
+        "pitch": -18
+      },
+      {
+        "id": "nha-go",
+        "yaw": -72,
+        "pitch": 8
+      },
+      {
+        "id": "lau-luc-giac",
+        "yaw": 70,
+        "pitch": 16
+      }
+    ]
+  },
+  {
+    "id": "d39",
+    "no": 21,
+    "name": "Vườn hồ cá",
+    "panorama": "assets/pano/d39.jpg",
+    "thumb": "assets/pano/d39-thumb.jpg",
+    "desc": "Bãi cỏ trong vườn, trước hồ cá có lối bước đá. Bên kia hồ là nếp nhà gỗ có lan can con tiện và một chòi nhỏ mái ngói; phía sau bên phải là lầu thờ tượng đá trắng.",
+    "plan": {
+      "x": -34.07,
+      "y": 50.78,
+      "offset": 164.6
+    },
+    "start": {
+      "yaw": 55,
+      "pitch": 4
+    },
+    "links": [
+      {
+        "to": "d36",
+        "yaw": -131.3
+      },
+      {
+        "to": "d37",
+        "yaw": 161.6
+      },
+      {
+        "to": "d40",
+        "yaw": 71.9
+      },
+      {
+        "to": "d42",
+        "yaw": 29.0
+      },
+      {
+        "to": "d22",
+        "yaw": -0.6
+      }
+    ],
+    "spots": [
+      {
+        "id": "nha-go",
+        "yaw": 40,
+        "pitch": 10
+      },
+      {
+        "id": "ho-ca",
+        "yaw": 72,
+        "pitch": -8
+      },
+      {
+        "id": "lau-luc-giac",
+        "yaw": 125,
+        "pitch": 14
+      }
+    ]
+  },
+  {
+    "id": "d35",
+    "no": 22,
     "name": "Lối đi trong vườn",
     "panorama": "assets/pano/d35.jpg",
     "thumb": "assets/pano/d35-thumb.jpg",
     "desc": "Lối đi giữa vườn cây phía trái chánh điện, hai bên là bồn cây, đèn đá và cây cảnh. Phía bên phải nhìn thấy mái chánh điện.",
     "plan": {
-      "x": -27.92,
-      "y": 56.71,
+      "x": -21.65,
+      "y": 53.66,
       "offset": -78.9
     },
     "start": {
@@ -960,15 +1119,15 @@ export const SCENES = [
     "links": [
       {
         "to": "d36",
-        "yaw": -95.5
+        "yaw": -0.5
       },
       {
-        "to": "d37",
-        "yaw": -33.1
+        "to": "d33b",
+        "yaw": 173.2
       },
       {
-        "to": "d38",
-        "yaw": 37.1
+        "to": "d22",
+        "yaw": -71.0
       }
     ],
     "spots": [
@@ -981,14 +1140,14 @@ export const SCENES = [
   },
   {
     "id": "d36",
-    "no": 20,
+    "no": 23,
     "name": "Tượng Phật trên đài sen",
     "panorama": "assets/pano/d36.jpg",
     "thumb": "assets/pano/d36-thumb.jpg",
     "desc": "Trước tượng Phật đứng trên đài sen hồng, phía trước đặt cuốn kinh bằng đá. Bên trái, xa hơn là lầu nhỏ thờ tượng đá trắng.",
     "plan": {
-      "x": -28.31,
-      "y": 52.8,
+      "x": -31.03,
+      "y": 55.41,
       "offset": 4.0
     },
     "start": {
@@ -997,20 +1156,20 @@ export const SCENES = [
     },
     "links": [
       {
-        "to": "d35",
-        "yaw": 1.6
+        "to": "d39",
+        "yaw": -150.7
       },
       {
         "to": "d37",
-        "yaw": -73.6
+        "yaw": -83.7
       },
       {
-        "to": "d38",
-        "yaw": -33.8
+        "to": "d35",
+        "yaw": 96.6
       },
       {
-        "to": "d22",
-        "yaw": -175.8
+        "to": "d43",
+        "yaw": -47.1
       }
     ],
     "spots": [
@@ -1028,14 +1187,14 @@ export const SCENES = [
   },
   {
     "id": "d37",
-    "no": 21,
+    "no": 24,
     "name": "Bãi cỏ trong vườn",
     "panorama": "assets/pano/d37.jpg",
     "thumb": "assets/pano/d37-thumb.jpg",
     "desc": "Bãi cỏ giữa vườn cây phía sau chùa. Phía trước là lầu nhỏ thờ tượng đá trắng; bên trái là tượng Phật ngồi áo đỏ trên bệ sen trắng; bên phải, xa hơn là tượng Phật trên đài sen.",
     "plan": {
-      "x": -33.14,
-      "y": 54.6,
+      "x": -38.03,
+      "y": 56.69,
       "offset": -98.0
     },
     "start": {
@@ -1044,16 +1203,20 @@ export const SCENES = [
     },
     "links": [
       {
+        "to": "d39",
+        "yaw": -115.8
+      },
+      {
         "to": "d36",
-        "yaw": -151.6
+        "yaw": -161.7
       },
       {
-        "to": "d35",
-        "yaw": 166.0
+        "to": "d43",
+        "yaw": 84.9
       },
       {
-        "to": "d38",
-        "yaw": 86.4
+        "to": "d40",
+        "yaw": -64.7
       }
     ],
     "spots": [
@@ -1071,14 +1234,14 @@ export const SCENES = [
   },
   {
     "id": "d38",
-    "no": 22,
+    "no": 25,
     "name": "Vườn cây cảnh",
     "panorama": "assets/pano/d38.jpg",
     "thumb": "assets/pano/d38-thumb.jpg",
     "desc": "Bãi cỏ trước giàn cây cảnh dưới lưới che nắng. Phía sau giàn là ngôi nhà tường vàng mái ngói hai tầng; bên phải là mặt sau tượng Phật trên đài sen, bên trái là lầu thờ tượng đá trắng.",
     "plan": {
-      "x": -35.26,
-      "y": 64.92,
+      "x": -38.53,
+      "y": 68.62,
       "offset": 13.1
     },
     "start": {
@@ -1087,12 +1250,12 @@ export const SCENES = [
     },
     "links": [
       {
-        "to": "d37",
-        "yaw": 155.3
+        "to": "d43",
+        "yaw": -171.8
       },
       {
-        "to": "d35",
-        "yaw": 125.1
+        "to": "d36",
+        "yaw": 137.3
       }
     ],
     "spots": [
@@ -1105,6 +1268,49 @@ export const SCENES = [
         "id": "lau-luc-giac",
         "yaw": -160,
         "pitch": 12
+      }
+    ]
+  },
+  {
+    "id": "d43",
+    "no": 26,
+    "name": "Chòi nghỉ trong vườn",
+    "panorama": "assets/pano/d43.jpg",
+    "thumb": "assets/pano/d43-thumb.jpg",
+    "desc": "Dưới chòi nghỉ mái ngói tròn giữa vườn sau, quanh chân cột là chum gốm trồng cây. Phía trước là ngôi nhà tường vàng mái ngói hai tầng; bên trái là lầu thờ tượng đá trắng, bên phải xa hơn là tượng Phật trên đài sen.",
+    "plan": {
+      "x": -39.96,
+      "y": 64.96,
+      "offset": -3.2
+    },
+    "start": {
+      "yaw": 10,
+      "pitch": 6
+    },
+    "links": [
+      {
+        "to": "d38",
+        "yaw": 24.5
+      },
+      {
+        "to": "d37",
+        "yaw": 170.1
+      },
+      {
+        "to": "d36",
+        "yaw": 140.1
+      }
+    ],
+    "spots": [
+      {
+        "id": "lau-luc-giac",
+        "yaw": -135,
+        "pitch": 14
+      },
+      {
+        "id": "tuong-phat",
+        "yaw": 125,
+        "pitch": 10
       }
     ]
   }
@@ -1165,40 +1371,40 @@ export const PHOTOS = [
 
 export const PLAN = {
   "view": {
-    "x": -46.8,
-    "y": -72.6,
-    "w": 60.1,
-    "h": 78.9
+    "x": -51.7,
+    "y": -73.1,
+    "w": 65.5,
+    "h": 79.5
   },
   "shapes": [
     {
       "type": "label",
       "x": -3.8,
-      "y": 68.6,
+      "y": 69.1,
       "label": "Chánh điện"
     },
     {
       "type": "label",
       "x": -12.6,
-      "y": 30.3,
+      "y": 30.1,
       "label": "Cây cổ thụ"
     },
     {
       "type": "label",
-      "x": -2.6,
-      "y": 8.1,
+      "x": -2.7,
+      "y": 8.2,
       "label": "Cổng tam quan"
     },
     {
       "type": "label",
-      "x": 9.3,
-      "y": 58.1,
+      "x": 9.8,
+      "y": 58.4,
       "label": "Cổng phụ"
     },
     {
       "type": "label",
-      "x": -29.2,
-      "y": 42.4,
+      "x": -29.5,
+      "y": 42.5,
       "label": "Tượng đản sanh"
     },
     {
@@ -1209,55 +1415,55 @@ export const PLAN = {
     },
     {
       "type": "label",
-      "x": -8.4,
+      "x": -9.2,
       "y": 52.9,
       "label": "Lầu chuông"
     },
     {
       "type": "label",
-      "x": -42.8,
-      "y": 53.2,
+      "x": -47.7,
+      "y": 55.6,
       "label": "Lầu tượng đá"
     },
     {
       "type": "label",
-      "x": 4.1,
-      "y": 53.5,
+      "x": 4.6,
+      "y": 53.6,
       "label": "Lầu trống"
     },
     {
       "type": "label",
       "x": -33.0,
-      "y": -2.3,
+      "y": -2.4,
       "label": "Cụm tượng Lộc Uyển"
     },
     {
       "type": "label",
-      "x": 9.0,
+      "x": 8.9,
       "y": 20.1,
       "label": "Miếu Ngũ Hành"
     },
     {
       "type": "label",
-      "x": -40.1,
-      "y": 31.1,
+      "x": -42.9,
+      "y": 32.4,
       "label": "Nhà gỗ"
     },
     {
       "type": "label",
       "x": -1.9,
-      "y": 54.2,
+      "y": 53.8,
       "label": "Tượng Quan Âm"
     },
     {
       "type": "label",
-      "x": -27.9,
-      "y": 56.7,
+      "x": -30.8,
+      "y": 59.4,
       "label": "Tượng Phật"
     },
     {
       "type": "label",
-      "x": 7.6,
+      "x": 7.5,
       "y": 15.0,
       "label": "Tượng Bồ Tát cưỡi voi"
     }
