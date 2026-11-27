@@ -1,0 +1,35 @@
+TRANG GIỚI THIỆU + TOUR 360° - CHÙA SÙNG ĐỨC
+=============================================
+
+CẤU TRÚC TRANG
+1. Màn mở đầu: chữ 崇德寺 và "Chùa Sùng Đức" hiện dần, giữ yên khoảng 2,6 giây rồi kéo màn lên.
+   - Đổi thời gian: js/page.js, dòng "var SHOW = 3800, HOLD = 2600, LIFT = 1500;" (mili giây).
+   - Người xem bấm/chạm vào màn mở đầu thì vào trang ngay.
+2. Trang nội dung: Tổng quan, Lịch sử, Kiến trúc, Hiện vật, Không gian chùa (ảnh), Giá trị văn hóa.
+   Ảnh hiện dần từ trên xuống khi cuộn tới.
+3. Cuối trang: nút tròn "Khám phá VR360" mở tour 360°.
+
+SỬA CHỮ
+- Chữ trên trang giới thiệu: index.html.
+- Chữ trong tour (tên điểm chụp, mô tả công trình, chấm đỏ): js/data.js.
+  yaw = góc ngang (độ, dương là sang phải), pitch = góc đứng (độ, dương là ngước lên).
+
+THAY ẢNH (khi thư mục "Ảnh đẹp" trên Drive có ảnh)
+- Ảnh đang dùng tạm cắt từ ảnh 360°, nằm ở assets/img/. Giữ nguyên tên file rồi chép đè là xong:
+  hero.jpg (ảnh bìa, ngang 16:9)       tongquan.jpg (dọc 4:5)     lichsu.jpg (ngang 3:2)
+  cong.jpg, chanh-dien.jpg, chuong.jpg (ngang 4:3)
+  g1.jpg (3:2)  g2.jpg (3:4)  g3.jpg (4:5)  g4.jpg (16:10)  g5.jpg (dải ngang 21:8)  g6.jpg (vuông)  g7.jpg (4:5)
+- Chú thích ảnh thư viện: tìm "cap-g1" ... "cap-g7" trong index.html.
+- Nên nén ảnh trước khi chép (rộng 1600-2400 px, JPG chất lượng 80) để trang tải nhanh trên điện thoại.
+
+MỞ TRÊN MÁY
+- Bấm đúp "Mo trang.bat" (mở http://localhost:8361). Không bấm đúp index.html vì trình duyệt chặn ảnh 360.
+
+ĐƯA LÊN MẠNG
+- Thư mục này là kho GitHub; trang chạy bằng GitHub Pages. Sửa xong thì commit và push, vài phút sau trang tự cập nhật.
+- Mã QR: tools/make_qr.py <địa chỉ> <file.png>.
+
+NGUỒN
+- Nội dung: tài liệu tổng quan 06 di tích trên địa bàn phường Thủ Đức (mục 5. Chùa Sùng Đức).
+- Ảnh 360°: chụp thực địa ngày 25/11/2026 (hai người chụp; tour dùng bộ chụp bằng iPhone 17, xem tools/GHI-CHU-ANH-360.txt).
+- Trình xem 360°: Photo Sphere Viewer 5.15.1 + three.js (giấy phép MIT).
