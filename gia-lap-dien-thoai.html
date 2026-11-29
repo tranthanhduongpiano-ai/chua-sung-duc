@@ -63,6 +63,7 @@
     <span class="grp">Cầm máy <span class="seg" data-k="ori"><button data-v="p">Dọc</button><button data-v="l">Ngang</button></span></span>
     <span class="grp">Mở bằng <span class="seg" data-k="ui"><button data-v="safari">Safari</button><button data-v="full">Toàn màn hình</button></span></span>
     <span class="grp">Trang <span class="seg" data-k="page"><button data-v="">Giới thiệu</button><button data-v="#tour">Tour 360°</button></span></span>
+    <span class="grp">Màu nền <span class="seg" data-k="theme"><button data-v="son">Sơn son</button><button data-v="then">Sơn then</button><button data-v="reu">Rêu ngói</button><button data-v="giay">Giấy dó</button></span></span>
     <span class="grp">Cỡ hiển thị <span class="seg" data-k="zoom"><button data-v="fit">Vừa khung</button><button data-v="1">Thật 100%</button></span></span>
     <label class="chk"><input type="checkbox" id="sync" checked> Cuộn cùng lúc</label>
     <button id="reload" type="button">Tải lại</button>
@@ -89,7 +90,7 @@ const DEVICES = [
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const saved = JSON.parse(localStorage.getItem("gia-lap") || "{}");
-const st = Object.assign({ dev: "x16p", mode: "one", ori: "p", ui: "safari", page: "", zoom: "fit", picks: DEVICES.map((d) => d.id) }, saved);
+const st = Object.assign({ dev: "x16p", mode: "one", ori: "p", ui: "safari", page: "", zoom: "fit", theme: "son", picks: DEVICES.map((d) => d.id) }, saved);
 const save = () => localStorage.setItem("gia-lap", JSON.stringify(st));
 
 $("#dev").innerHTML = DEVICES.map((d) => `<option value="${d.id}">${d.name} (${d.w} × ${d.h})</option>`).join("");
@@ -116,7 +117,7 @@ function phoneHTML(d, scale) {
   const g = geometry(d);
   const rr = d.kind === "home" ? 46 : d.kind === "island" ? 66 : 58;   // bo góc thân máy
   const sr = d.kind === "home" ? 0 : rr - 12;                           // bo góc màn hình
-  const url = `index.html?sim=${g.sim.join(",")}${st.page}`;
+  const url = `index.html?sim=${g.sim.join(",")}&theme=${st.theme}${st.page}`;
   const bodyW = g.W + 24, bodyH = g.H + 24;
   const cut = st.ui === "full" || g.land
     ? (d.kind === "island" ? `<i class="island"></i>` : d.kind === "notch" ? `<i class="notch" style="width:${d.nw}px;margin-left:-${d.nw / 2}px;${g.land ? `height:${d.nw}px;margin-top:-${d.nw / 2}px;margin-left:0` : ""}"></i>` : "")

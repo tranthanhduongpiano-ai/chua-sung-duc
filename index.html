@@ -16,6 +16,8 @@
 (function () { var m = location.search.match(/[?&]sim=(\d+),(\d+)(?:,(\d+),(\d+))?/); if (!m) return;
   var r = document.documentElement.style; r.setProperty("--sim-top", m[1] + "px"); r.setProperty("--sim-bottom", m[2] + "px");
   if (m[3]) { r.setProperty("--sim-left", m[3] + "px"); r.setProperty("--sim-right", m[4] + "px"); } })();
+// xem thử bảng màu: ?theme=son | then | reu | giay
+(function () { var t = location.search.match(/[?&]theme=([a-z]+)/); if (t) document.documentElement.setAttribute("data-theme", t[1]); })();
 </script>
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
