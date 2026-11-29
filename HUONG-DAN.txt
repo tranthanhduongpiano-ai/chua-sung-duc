@@ -3,6 +3,12 @@ TRANG GIỚI THIỆU + TOUR 360° - CHÙA SÙNG ĐỨC
 Địa chỉ trên mạng: https://tranthanhduongpiano-ai.github.io/chua-sung-duc/
 Xem thử trên iPhone: https://tranthanhduongpiano-ai.github.io/chua-sung-duc/gia-lap-dien-thoai.html
 
+MÀU NỀN
+- Mặc định: "sơn then thếp vàng" (đen tuyền, vàng lá, son đỏ điểm nhấn) - Drake chọn ngày 29/11/2026.
+- Đổi mặc định: index.html, dòng <html lang="vi" data-theme="then"> (then | son | reu | giay).
+- Xem thử bảng khác mà không đổi mặc định: thêm ?theme=reu (hoặc son, giay) vào cuối địa chỉ.
+- Màu từng bảng nằm cuối css/site.css, mục "BẢNG MÀU".
+
 CẤU TRÚC TRANG
 1. Màn mở đầu: chữ 崇德寺 và "Chùa Sùng Đức" hiện dần, giữ yên khoảng 1,6 giây rồi kéo màn lên.
    - Đổi thời gian: js/page.js, dòng "var SHOW = 3800, HOLD = 1600, LIFT = 1500;" (mili giây).

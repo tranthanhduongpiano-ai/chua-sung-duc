@@ -38,10 +38,10 @@
   .phone .body { position: absolute; left: 0; top: 0; transform-origin: 0 0; padding: 12px; background: #0b0b0c; border-radius: var(--rr); box-shadow: 0 0 0 2px #45403a, 0 18px 40px rgba(0, 0, 0, 0.5); }
   .phone .screen { position: relative; overflow: hidden; background: #000; border-radius: var(--sr); display: flex; flex-direction: column; }
   .phone.land .screen { flex-direction: column; }
-  .phone iframe { display: block; border: 0; flex: none; background: #24120b; }
-  .sbar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; color: #fff; font: 600 15px/1 -apple-system, "Segoe UI", sans-serif; background: #24120b; }
+  .phone iframe { display: block; border: 0; flex: none; background: #171411; }
+  .sbar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; color: #fff; font: 600 15px/1 -apple-system, "Segoe UI", sans-serif; background: #171411; }
   .sbar .ic { letter-spacing: 3px; font-size: 11px; }
-  .tbar { flex: none; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; background: rgba(36, 18, 11, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .tbar { flex: none; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; background: rgba(23, 20, 17, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.08); }
   .tbar span { width: 72%; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); color: #ddd; font: 13px/36px -apple-system, "Segoe UI", sans-serif; text-align: center; }
   .island { position: absolute; left: 50%; top: 11px; width: 125px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 3; pointer-events: none; }
   .notch { position: absolute; left: 50%; top: 0; height: 31px; border-radius: 0 0 20px 20px; background: #000; z-index: 3; pointer-events: none; }
@@ -90,7 +90,7 @@ const DEVICES = [
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const saved = JSON.parse(localStorage.getItem("gia-lap") || "{}");
-const st = Object.assign({ dev: "x16p", mode: "one", ori: "p", ui: "safari", page: "", zoom: "fit", theme: "son", picks: DEVICES.map((d) => d.id) }, saved);
+const st = Object.assign({ dev: "x16p", mode: "one", ori: "p", ui: "safari", page: "", zoom: "fit", theme: "then", picks: DEVICES.map((d) => d.id) }, saved);
 const save = () => localStorage.setItem("gia-lap", JSON.stringify(st));
 
 $("#dev").innerHTML = DEVICES.map((d) => `<option value="${d.id}">${d.name} (${d.w} × ${d.h})</option>`).join("");
