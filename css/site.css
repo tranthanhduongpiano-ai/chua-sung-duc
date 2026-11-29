@@ -17,7 +17,7 @@
   --ivory: #f3e9d8;
   --ivory-80: rgba(var(--rgb-ivory), 0.8);
   --ivory-60: rgba(var(--rgb-ivory), 0.6);
-  --ivory-40: rgba(var(--rgb-ivory), 0.42);
+  --ivory-40: rgba(var(--rgb-ivory), 0.56);
   --ivory-14: rgba(var(--rgb-ivory), 0.14);
   --ivory-08: rgba(var(--rgb-ivory), 0.08);
   --cinnabar-deep: #7a2214;
@@ -687,7 +687,7 @@ html[data-theme="then"], html[data-theme="giay"] :is(.opening, .topbar, .hero, .
   --rgb-gold: 194, 161, 101; --rgb-gold-hi: 227, 203, 147; --rgb-cin: 155, 42, 28; --rgb-cin-hi: 184, 64, 42; --rgb-ivory: 239, 231, 215;
   --op-1: #2b231a; --op-2: #1a1612; --op-3: #110f0c; --op-4: #0b0a09;
   --gold-dim: rgba(var(--rgb-gold), 0.38);
-  --ivory-80: rgba(var(--rgb-ivory), 0.8); --ivory-60: rgba(var(--rgb-ivory), 0.6); --ivory-40: rgba(var(--rgb-ivory), 0.42);
+  --ivory-80: rgba(var(--rgb-ivory), 0.8); --ivory-60: rgba(var(--rgb-ivory), 0.6); --ivory-40: rgba(var(--rgb-ivory), 0.56);
   --ivory-14: rgba(var(--rgb-ivory), 0.14); --ivory-08: rgba(var(--rgb-ivory), 0.08);
   color-scheme: dark;
 }
