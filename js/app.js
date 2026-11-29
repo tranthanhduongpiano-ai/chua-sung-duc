@@ -19,7 +19,9 @@ const sceneById = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 // điểm chụp mặc định của mỗi điểm thông tin: điểm chụp đầu tiên có nó
 const HOME_SCENE = {};
 for (const sc of SCENES) for (const s of sc.spots) HOME_SCENE[s.id] ??= sc.id;
-const FIRST = SCENES[0].id;
+// chưa có ảnh 360 (đang chụp lại): tour vẫn mở đủ khung, phần ảnh là khung chờ
+const EMPTY = SCENES.length === 0;
+const FIRST = EMPTY ? null : SCENES[0].id;
 
 document.addEventListener("click", (e) => {
   const g = e.target.closest("[data-goto]");
@@ -130,7 +132,10 @@ function openTour({ scene = FIRST, spot = null, skipIntro = false } = {}) {
   document.body.style.overflow = "hidden";
   if (location.hash !== "#tour") history.pushState(null, "", "#tour");
   if (skipIntro && !started) startTour(false);
-  if (!viewer) {
+  if (EMPTY) {
+    if (!viewer) { viewer = "empty"; initEmpty(); }
+    if (spot) openSpot(spot);
+  } else if (!viewer) {
     currentId = scene;
     pendingSpot = spot;
     initViewer(scene);
@@ -144,6 +149,17 @@ function openTour({ scene = FIRST, spot = null, skipIntro = false } = {}) {
     focusSpot(spot);
   }
   if (wasHidden) setTimeout(() => $(started ? "#t-menu" : "#t-start").focus(), 50);
+}
+
+function initEmpty() {
+  $("#viewer").innerHTML = `<div class="v-empty" role="note">
+    <svg aria-hidden="true"><use href="#i-360"/></svg>
+    <b>Ảnh 360° đang được chụp lại</b>
+    <p>Tour sẽ có ảnh mới sau đợt chụp bằng máy ảnh 360. Trong lúc chờ, bạn vẫn xem được hiện vật, ảnh tư liệu và nghe thuyết minh.</p>
+  </div>`;
+  buildStrip();
+  buildMap();
+  paintScene();
 }
 
 function closeTour() {
@@ -166,6 +182,7 @@ function startTour(stopRotate = true) {
 }
 
 function goScene(id, spot = null) {
+  if (EMPTY) { if (spot) openSpot(spot); return; }
   if (spot) pendingSpot = spot;
   if (id === currentId) {
     const s = sceneById[id].start;
@@ -178,6 +195,7 @@ function goScene(id, spot = null) {
 }
 
 function focusSpot(spotId) {
+  if (EMPTY) return openSpot(spotId);
   const s = sceneById[currentId].spots.find((x) => x.id === spotId);
   if (!s) { goScene(HOME_SCENE[spotId] || FIRST, spotId); return; }
   const target = { yaw: deg(s.yaw), pitch: deg(s.pitch), zoom: 30 };
@@ -186,6 +204,11 @@ function focusSpot(spotId) {
 }
 
 function paintScene() {
+  if (EMPTY) {
+    $("#t-scene").textContent = "Ảnh 360° đang cập nhật";
+    if (panelKind === "spots" || panelKind === "menu") renderListPanel(panelKind);
+    return;
+  }
   const sc = sceneById[currentId];
   $("#t-scene").textContent = `Điểm ${sc.no} · ${sc.name}`;
   $$("#t-strip button").forEach((b) => b.setAttribute("aria-current", String(b.dataset.scene === currentId)));
@@ -242,27 +265,30 @@ function openIntro() {
 }
 
 function sceneList() {
+  if (EMPTY) return `<p class="note-empty">Chưa có điểm chụp. Ảnh 360° sẽ được thêm sau đợt chụp lại.</p>`;
   return `<ul class="list">${SCENES.map((sc) => `<li><button type="button" data-scene-go="${sc.id}" aria-current="${sc.id === currentId}">
     <img src="${sc.thumb}" alt="" width="640" height="400"><span><b>${sc.no}. ${esc(sc.name)}</b><small>${sc.spots.length} điểm thông tin</small></span></button></li>`).join("")}</ul>`;
 }
 
 function renderListPanel(kind) {
-  const sc = sceneById[currentId];
-  const here = sc.spots.map((s) => s.id);
+  const sc = EMPTY ? null : sceneById[currentId];
+  const here = EMPTY ? [] : sc.spots.map((s) => s.id);
   const others = Object.keys(SPOTS).filter((id) => !here.includes(id));
   const item = (id, where) => `<li><button type="button" data-spot-go="${id}"><img src="${SPOTS[id].img}" alt="" width="1200" height="900">
     <span><b>${esc(SPOTS[id].title)}</b><small>${where}</small></span></button></li>`;
   const html = `<div class="in">
     ${kind === "menu" ? `<h4>Các điểm chụp</h4>${sceneList()}` : ""}
+    ${EMPTY ? `<h4>Các điểm thông tin</h4><ul class="list">${others.map((id) => item(id, esc(SPOTS[id].kicker))).join("")}</ul>` : `
     <h4>Điểm thông tin tại đây</h4>
     <ul class="list">${here.map((id) => item(id, esc(SPOTS[id].kicker))).join("")}</ul>
-    ${others.length ? `<h4>Ở điểm chụp khác</h4><ul class="list">${others.map((id) => item(id, `Điểm ${sceneById[HOME_SCENE[id]].no} · ${esc(sceneById[HOME_SCENE[id]].name)}`)).join("")}</ul>` : ""}
+    ${others.length ? `<h4>Ở điểm chụp khác</h4><ul class="list">${others.map((id) => item(id, `Điểm ${sceneById[HOME_SCENE[id]].no} · ${esc(sceneById[HOME_SCENE[id]].name)}`)).join("")}</ul>` : ""}`}
   </div>`;
   openPanel(kind, `<div style="height:44px"></div>${html}`);
 }
 
 /* ---------- dải cảnh + bản đồ ---------- */
 function buildStrip() {
+  if (EMPTY) { $("#t-strip").innerHTML = `<p class="note-empty">Các cảnh 360° sẽ hiện ở đây sau đợt chụp lại.</p>`; return; }
   $("#t-strip").innerHTML = SCENES.map((sc) => `<button type="button" data-scene-go="${sc.id}" aria-current="${sc.id === currentId}">
     <img src="${sc.thumb}" alt="" width="640" height="400"><span>${sc.no}. ${esc(sc.name)}</span></button>`).join("");
 }
@@ -277,6 +303,7 @@ function showStrip(on) {
 function showMap(on) { $("#t-map").hidden = !on; press("map", on); }
 
 function buildMap() {
+  if (EMPTY) { $("#t-map-svg").innerHTML = `<p class="note-empty">Sơ đồ vị trí các điểm chụp sẽ có khi có ảnh 360°.</p>`; return; }
   const v = PLAN.view;
   const k = Math.max(1, v.w / 38); // so do lon hon thi phong to nut va chu theo
   // nhan moc: chon vi tri lech it de khong de len so diem chup
@@ -326,6 +353,7 @@ function buildMap() {
   $$("#t-map-svg .node").forEach((n) => n.addEventListener("click", () => { started || startTour(); goScene(n.dataset.node); }));
 }
 function paintCone(yaw) {
+  if (EMPTY) return;
   const cone = $("#cone");
   if (!cone) return;
   const sc = sceneById[currentId];
@@ -383,6 +411,7 @@ function narrationFor() {
     const id = panel.querySelector("[data-speak]")?.dataset.speak;
     if (id) return `${SPOTS[id].title}. ${SPOTS[id].text}`;
   }
+  if (EMPTY) return `${SITE.name}. ${SITE.intro}`;
   const sc = sceneById[currentId];
   return `${SITE.name}. Điểm ${sc.no}, ${sc.name}. ${sc.desc}`;
 }
@@ -434,7 +463,7 @@ app.addEventListener("click", (e) => {
       case "photos": return on ? closeLight() : openLight(lightIndex);
       case "map": return showMap(!on);
       case "voice": return speaking ? stopSpeech() : speak(narrationFor());
-      case "rotate": return autorotate?.toggle();
+      case "rotate": return EMPTY ? toast("Chưa có ảnh 360° để tự xoay.") : autorotate?.toggle();
       case "full":
         if (document.fullscreenElement) return document.exitFullscreen().catch(() => {});
         return app.requestFullscreen().catch(() => toast("Thiết bị này không cho bật toàn màn hình."));

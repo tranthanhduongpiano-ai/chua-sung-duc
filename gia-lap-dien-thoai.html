@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Xem thử trên iPhone · Chùa Sùng Đức</title>
+<link rel="icon" href="assets/img/favicon.png">
+<style>
+  :root {
+    --bg: #17130f; --panel: #221c16; --line: #3a3027; --text: #f1e8da; --muted: #b9ab97;
+    --accent: #c9a063; --on: #a3301d;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+  body { display: flex; flex-direction: column; }
+  header { padding: 14px 20px 12px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  h1 { margin: 0 0 10px; font-size: 1.05rem; font-weight: 600; }
+  h1 small { margin-left: 8px; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+  .ctrls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .grp { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--muted); }
+  select, button { font: inherit; color: var(--text); background: #2c241c; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+  select { max-width: 330px; }
+  button:hover, select:hover { border-color: var(--accent); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { border: 0; border-radius: 0; padding: 7px 12px; background: #2c241c; }
+  .seg button + button { border-left: 1px solid var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--on); color: #fff; }
+  .chk { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text); cursor: pointer; }
+  #picks { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 10px 20px; border-bottom: 1px solid var(--line); background: #1c1712; }
+  #picks[hidden] { display: none; }
+  main { flex: 1; min-height: 0; overflow: auto; padding: 22px 20px 12px; display: flex; gap: 28px; align-items: flex-start; }
+  main.one { justify-content: center; }
+  .phone { flex: none; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .phone .box { position: relative; flex: none; }
+  .phone .body { position: absolute; left: 0; top: 0; transform-origin: 0 0; padding: 12px; background: #0b0b0c; border-radius: var(--rr); box-shadow: 0 0 0 2px #45403a, 0 18px 40px rgba(0, 0, 0, 0.5); }
+  .phone .screen { position: relative; overflow: hidden; background: #000; border-radius: var(--sr); display: flex; flex-direction: column; }
+  .phone.land .screen { flex-direction: column; }
+  .phone iframe { display: block; border: 0; flex: none; background: #24120b; }
+  .sbar { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; color: #fff; font: 600 15px/1 -apple-system, "Segoe UI", sans-serif; background: #24120b; }
+  .sbar .ic { letter-spacing: 3px; font-size: 11px; }
+  .tbar { flex: none; display: flex; align-items: flex-start; justify-content: center; padding-top: 8px; background: rgba(36, 18, 11, 0.96); border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .tbar span { width: 72%; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); color: #ddd; font: 13px/36px -apple-system, "Segoe UI", sans-serif; text-align: center; }
+  .island { position: absolute; left: 50%; top: 11px; width: 125px; height: 36px; margin-left: -62px; border-radius: 20px; background: #000; z-index: 3; pointer-events: none; }
+  .notch { position: absolute; left: 50%; top: 0; height: 31px; border-radius: 0 0 20px 20px; background: #000; z-index: 3; pointer-events: none; }
+  .homei { position: absolute; left: 50%; bottom: 8px; width: 134px; height: 5px; margin-left: -67px; border-radius: 3px; background: rgba(255, 255, 255, 0.75); z-index: 3; pointer-events: none; }
+  .land .island { left: 11px; top: 50%; width: 36px; height: 125px; margin: -62px 0 0; }
+  .land .notch { left: 0; top: 50%; width: 31px !important; border-radius: 0 20px 20px 0; }
+  .land .homei { width: 200px; margin-left: -100px; }
+  figcaption { text-align: center; font-size: 0.82rem; line-height: 1.35; color: var(--muted); max-width: 260px; }
+  figcaption b { display: block; color: var(--text); font-weight: 600; }
+  .foot { padding: 8px 20px 14px; font-size: 0.78rem; line-height: 1.5; color: var(--muted); border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Xem thử trang trên iPhone <small>Chùa Sùng Đức · kích thước màn hình iPhone 11 trở về sau</small></h1>
+  <div class="ctrls">
+    <label class="grp" id="g-dev">Máy <select id="dev"></select></label>
+    <span class="grp">Chế độ <span class="seg" data-k="mode"><button data-v="one">Một máy</button><button data-v="all">So sánh</button></span></span>
+    <span class="grp">Cầm máy <span class="seg" data-k="ori"><button data-v="p">Dọc</button><button data-v="l">Ngang</button></span></span>
+    <span class="grp">Mở bằng <span class="seg" data-k="ui"><button data-v="safari">Safari</button><button data-v="full">Toàn màn hình</button></span></span>
+    <span class="grp">Trang <span class="seg" data-k="page"><button data-v="">Giới thiệu</button><button data-v="#tour">Tour 360°</button></span></span>
+    <span class="grp">Cỡ hiển thị <span class="seg" data-k="zoom"><button data-v="fit">Vừa khung</button><button data-v="1">Thật 100%</button></span></span>
+    <label class="chk"><input type="checkbox" id="sync" checked> Cuộn cùng lúc</label>
+    <button id="reload" type="button">Tải lại</button>
+  </div>
+</header>
+<div id="picks" hidden></div>
+<main id="stage" aria-live="polite"></main>
+<p class="foot">Kích thước tính theo điểm ảnh CSS mà Safari báo cho trang web (không phải số điểm ảnh vật lý của màn hình). Chiều cao thanh trạng thái, thanh Safari và vùng tai thỏ / Dynamic Island là ước lượng, đủ để thấy bố cục co giãn ra sao; muốn chắc chắn trước khi chốt thì mở trên một chiếc iPhone thật.</p>
+
+<script>
+// w x h: điểm CSS khi cầm dọc; top: vùng an toàn phía trên (tai thỏ / Dynamic Island); kind: kiểu màn hình
+const DEVICES = [
+  { id: "se",    name: "iPhone SE (thế hệ 2, 3)",                         w: 375, h: 667, top: 20, kind: "home" },
+  { id: "mini",  name: "iPhone 11 Pro · 12 mini · 13 mini",               w: 375, h: 812, top: 44, kind: "notch", nw: 210 },
+  { id: "x12",   name: "iPhone 12 · 12 Pro · 13 · 13 Pro · 14 · 16e",    w: 390, h: 844, top: 47, kind: "notch", nw: 162 },
+  { id: "x11",   name: "iPhone 11 · 11 Pro Max",                          w: 414, h: 896, top: 48, kind: "notch", nw: 230 },
+  { id: "pmax",  name: "iPhone 12 Pro Max · 13 Pro Max · 14 Plus",        w: 428, h: 926, top: 47, kind: "notch", nw: 162 },
+  { id: "x15",   name: "iPhone 14 Pro · 15 · 15 Pro · 16",                w: 393, h: 852, top: 59, kind: "island" },
+  { id: "x16p",  name: "iPhone 16 Pro · 17 · 17 Pro",                     w: 402, h: 874, top: 62, kind: "island" },
+  { id: "air",   name: "iPhone Air",                                      w: 420, h: 912, top: 62, kind: "island" },
+  { id: "plus",  name: "iPhone 14 Pro Max · 15 Plus · 15 Pro Max · 16 Plus", w: 430, h: 932, top: 59, kind: "island" },
+  { id: "x17m",  name: "iPhone 16 Pro Max · 17 Pro Max",                  w: 440, h: 956, top: 62, kind: "island" },
+];
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const saved = JSON.parse(localStorage.getItem("gia-lap") || "{}");
+const st = Object.assign({ dev: "x16p", mode: "one", ori: "p", ui: "safari", page: "", zoom: "fit", picks: DEVICES.map((d) => d.id) }, saved);
+const save = () => localStorage.setItem("gia-lap", JSON.stringify(st));
+
+$("#dev").innerHTML = DEVICES.map((d) => `<option value="${d.id}">${d.name} (${d.w} × ${d.h})</option>`).join("");
+$("#picks").innerHTML = DEVICES.map((d) => `<label class="chk"><input type="checkbox" value="${d.id}">${d.name}</label>`).join("");
+
+function geometry(d) {
+  // trả về kích thước khung trang (iframe), các thanh vẽ thêm và vùng an toàn truyền cho trang
+  const land = st.ori === "l", home = d.kind === "home";
+  const W = land ? d.h : d.w, H = land ? d.w : d.h;
+  const g = { W, H, land, sbar: 0, tbar: 0, sim: [0, 0, 0, 0] };
+  const bottomInset = home ? 0 : land ? 21 : 34;
+  const side = home ? 0 : d.top;
+  if (st.ui === "safari") {
+    if (land) { g.tbar = 0; g.sbar = 0; g.topbar = 50; g.sim = [0, bottomInset, side, side]; }
+    else { g.sbar = d.top; g.tbar = home ? 44 : 84; g.sim = [0, 0, 0, 0]; }
+  } else {
+    g.sim = land ? [0, bottomInset, side, side] : [d.top, bottomInset, 0, 0];
+  }
+  g.frameH = H - g.sbar - g.tbar - (g.topbar || 0);
+  return g;
+}
+
+function phoneHTML(d, scale) {
+  const g = geometry(d);
+  const rr = d.kind === "home" ? 46 : d.kind === "island" ? 66 : 58;   // bo góc thân máy
+  const sr = d.kind === "home" ? 0 : rr - 12;                           // bo góc màn hình
+  const url = `index.html?sim=${g.sim.join(",")}${st.page}`;
+  const bodyW = g.W + 24, bodyH = g.H + 24;
+  const cut = st.ui === "full" || g.land
+    ? (d.kind === "island" ? `<i class="island"></i>` : d.kind === "notch" ? `<i class="notch" style="width:${d.nw}px;margin-left:-${d.nw / 2}px;${g.land ? `height:${d.nw}px;margin-top:-${d.nw / 2}px;margin-left:0` : ""}"></i>` : "")
+    : (d.kind === "island" ? `<i class="island"></i>` : d.kind === "notch" ? `<i class="notch" style="width:${d.nw}px;margin-left:-${d.nw / 2}px"></i>` : "");
+  const sbar = g.sbar ? `<div class="sbar" style="height:${g.sbar}px"><span>9:41</span><span class="ic">▮▮▮ ◔ ▬</span></div>` : "";
+  const top = g.topbar ? `<div class="tbar" style="height:${g.topbar}px;padding-top:7px;border:0;border-bottom:1px solid rgba(255,255,255,.08)"><span>tranthanhduongpiano-ai.github.io</span></div>` : "";
+  const tbar = g.tbar ? `<div class="tbar" style="height:${g.tbar}px"><span>tranthanhduongpiano-ai.github.io</span></div>` : "";
+  const homei = d.kind === "home" ? "" : `<i class="homei"></i>`;
+  return `<figure class="phone${g.land ? " land" : ""}" data-id="${d.id}">
+    <div class="box" style="width:${bodyW * scale}px;height:${bodyH * scale}px">
+      <div class="body" style="--rr:${rr}px;--sr:${sr}px;width:${bodyW}px;height:${bodyH}px;transform:scale(${scale})">
+        <div class="screen" style="width:${g.W}px;height:${g.H}px">
+          ${sbar}${top}<iframe src="${url}" title="${d.name}" style="width:${g.W}px;height:${g.frameH}px" loading="lazy"></iframe>${tbar}
+          ${cut}${homei}
+        </div>
+      </div>
+    </div>
+    <figcaption><b>${d.name}</b>${g.W} × ${g.frameH} điểm CSS ${st.ui === "safari" ? "(phần trang thấy được)" : ""}</figcaption>
+  </figure>`;
+}
+
+function render() {
+  for (const seg of $$(".seg")) for (const b of $$("button", seg)) b.setAttribute("aria-pressed", String(st[seg.dataset.k] === b.dataset.v));
+  $("#dev").value = st.dev;
+  $("#g-dev").style.display = st.mode === "one" ? "" : "none";
+  $("#picks").hidden = st.mode !== "all";
+  $$("#picks input").forEach((c) => (c.checked = st.picks.includes(c.value)));
+  const list = st.mode === "one" ? DEVICES.filter((d) => d.id === st.dev) : DEVICES.filter((d) => st.picks.includes(d.id));
+  const stage = $("#stage");
+  stage.className = st.mode === "one" ? "one" : "";
+  // cùng một tỉ lệ thu nhỏ cho mọi máy để so được to nhỏ thật giữa các máy
+  const tallest = Math.max(...list.map((d) => geometry(d).H + 24), 1);
+  const avail = stage.clientHeight - 70;
+  const scale = st.zoom === "1" ? 1 : Math.min(1, avail / tallest);
+  stage.innerHTML = list.map((d) => phoneHTML(d, Math.max(0.3, scale))).join("") || `<p>Chọn ít nhất một máy để so sánh.</p>`;
+  hookSync();
+  save();
+}
+
+// cuộn cùng lúc: cuộn trong một máy thì các máy khác cuộn theo cùng tỉ lệ
+let syncing = false;
+function hookSync() {
+  $$("#stage iframe").forEach((f) => f.addEventListener("load", () => {
+    const w = f.contentWindow;
+    w.addEventListener("scroll", () => {
+      if (!$("#sync").checked || syncing) return;
+      const doc = w.document.documentElement, k = w.scrollY / Math.max(1, doc.scrollHeight - w.innerHeight);
+      syncing = true;
+      $$("#stage iframe").forEach((o) => {
+        if (o === f) return;
+        const ow = o.contentWindow, od = ow.document.documentElement;
+        ow.scrollTo(0, k * (od.scrollHeight - ow.innerHeight));
+      });
+      requestAnimationFrame(() => (syncing = false));
+    }, { passive: true });
+  }));
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".seg button");
+  if (b) { st[b.closest(".seg").dataset.k] = b.dataset.v; render(); }
+});
+$("#dev").addEventListener("change", (e) => { st.dev = e.target.value; render(); });
+$("#picks").addEventListener("change", () => { st.picks = $$("#picks input:checked").map((c) => c.value); render(); });
+$("#reload").addEventListener("click", render);
+let rt = 0;
+addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 200); });
+render();
+</script>
+</body>
+</html>
