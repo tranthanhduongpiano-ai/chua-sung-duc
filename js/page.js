@@ -10,9 +10,13 @@
 
   /* ---------------- MÀN MỞ ĐẦU ----------------
      Chữ hiện dần (khoảng 3,8 giây) -> giữ yên HOLD mili giây -> kéo màn lên. */
-  var SHOW = 3800, HOLD = 2600, LIFT = 1500;
+  var SHOW = 3800, HOLD = 1600, LIFT = 1500;
   var lifted = false, t0 = 0, liftTimer = 0;
-  var skipOpening = location.hash === "#tour";
+  // lần thứ hai mở trang trong cùng phiên thì vào thẳng, không chiếu lại màn mở đầu
+  var seen = false;
+  // (trang giả lập điện thoại thì luôn chiếu, để xem như khách mới)
+  if (!/[?&]sim=/.test(location.search)) { try { seen = sessionStorage.getItem("sd-opening") === "1"; sessionStorage.setItem("sd-opening", "1"); } catch (e) {} }
+  var skipOpening = location.hash === "#tour" || seen;
 
   function heroReady() {
     return new Promise(function (res) {
@@ -88,20 +92,27 @@
   var bar = d.getElementById("progress");
   var top = d.getElementById("topbar");
   var floats = reduce ? [] : Array.prototype.slice.call(d.querySelectorAll("[data-speed]"));
+  // trình duyệt có hoạt ảnh gắn với cuộn (CSS animation-timeline): thanh tiến độ và ảnh trôi do CSS lo, chạy ngoài luồng chính
+  var cssScroll = !!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"));
+  floats.forEach(function (el) { el.style.setProperty("--spd", el.dataset.speed); });
+  var rects = [];
   var lastY = 0, ticking = false;
   function onScroll() {
     ticking = false;
     var y = window.scrollY, h = root.scrollHeight - innerHeight;
-    bar.style.transform = "scaleY(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
+    if (!cssScroll) bar.style.transform = "scaleY(" + (h > 0 ? Math.min(1, y / h) : 0) + ")";
     top.classList.toggle("solid", y > 60);
     top.classList.toggle("away", y > lastY && y > innerHeight * 0.9);
     lastY = y;
-    if (innerWidth > 760) {
-      for (var i = 0; i < floats.length; i++) {
-        var el = floats[i], r = el.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > innerHeight + 200) continue;
-        var c = r.top + r.height / 2 - innerHeight / 2;
-        el.style.transform = "translate3d(0," + (-c * parseFloat(el.dataset.speed)).toFixed(1) + "px,0)";
+    if (!cssScroll && innerWidth > 760) {
+      // đọc hết vị trí trước rồi mới ghi, tránh bắt trình duyệt tính lại bố cục sau mỗi ảnh
+      var i, vh = innerHeight;
+      for (i = 0; i < floats.length; i++) rects[i] = floats[i].getBoundingClientRect();
+      for (i = 0; i < floats.length; i++) {
+        var r = rects[i];
+        if (r.bottom < -200 || r.top > vh + 200) continue;
+        var c = r.top + r.height / 2 - vh / 2;
+        floats[i].style.transform = "translate3d(0," + (-c * parseFloat(floats[i].dataset.speed)).toFixed(1) + "px,0)";
       }
     }
   }

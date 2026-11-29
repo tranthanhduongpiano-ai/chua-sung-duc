@@ -175,7 +175,9 @@ function closeTour() {
 
 function startTour(stopRotate = true) {
   started = true;
-  $("#t-intro").hidden = true;
+  const ti = $("#t-intro");
+  if (reduceMotion || ti.hidden) ti.hidden = true;
+  else { ti.classList.add("out"); setTimeout(() => { ti.hidden = true; ti.classList.remove("out"); }, 340); }
   if (stopRotate) autorotate?.stop();
   showStrip(false);
   if (innerWidth > 900) showMap(true);
