@@ -199,7 +199,11 @@ function goScene(id, spot = null) {
 function focusSpot(spotId) {
   if (EMPTY) return openSpot(spotId);
   const s = sceneById[currentId].spots.find((x) => x.id === spotId);
-  if (!s) { goScene(HOME_SCENE[spotId] || FIRST, spotId); return; }
+  if (!s) {
+    // hiện vật chưa gắn với điểm chụp nào: mở thẳng bảng thông tin
+    if (!HOME_SCENE[spotId] || HOME_SCENE[spotId] === currentId) return openSpot(spotId);
+    goScene(HOME_SCENE[spotId], spotId); return;
+  }
   const target = { yaw: deg(s.yaw), pitch: deg(s.pitch), zoom: 30 };
   if (reduceMotion) { viewer.rotate(target); viewer.zoom(30); openSpot(spotId); return; }
   viewer.animate({ ...target, speed: "8rpm" }).then(() => openSpot(spotId));
@@ -281,9 +285,9 @@ function renderListPanel(kind) {
   const html = `<div class="in">
     ${kind === "menu" ? `<h4>Các điểm chụp</h4>${sceneList()}` : ""}
     ${EMPTY ? `<h4>Các điểm thông tin</h4><ul class="list">${others.map((id) => item(id, esc(SPOTS[id].kicker))).join("")}</ul>` : `
-    <h4>Điểm thông tin tại đây</h4>
-    <ul class="list">${here.map((id) => item(id, esc(SPOTS[id].kicker))).join("")}</ul>
-    ${others.length ? `<h4>Ở điểm chụp khác</h4><ul class="list">${others.map((id) => item(id, `Điểm ${sceneById[HOME_SCENE[id]].no} · ${esc(sceneById[HOME_SCENE[id]].name)}`)).join("")}</ul>` : ""}`}
+    ${here.length ? `<h4>Điểm thông tin tại đây</h4>
+    <ul class="list">${here.map((id) => item(id, esc(SPOTS[id].kicker))).join("")}</ul>` : ""}
+    ${others.length ? `<h4>${here.length ? "Ở điểm chụp khác" : "Các điểm thông tin"}</h4><ul class="list">${others.map((id) => item(id, HOME_SCENE[id] ? `Điểm ${sceneById[HOME_SCENE[id]].no} · ${esc(sceneById[HOME_SCENE[id]].name)}` : esc(SPOTS[id].kicker))).join("")}</ul>` : ""}`}
   </div>`;
   openPanel(kind, `<div style="height:44px"></div>${html}`);
 }

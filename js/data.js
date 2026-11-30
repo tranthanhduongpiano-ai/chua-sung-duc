@@ -152,7 +152,57 @@ export const SPOTS = {
   }
 };
 
-export const SCENES = [];
+// ẢNH THỬ Insta360 X5 (30/11/2026) - xóa hai cảnh này khi có ảnh thật tại chùa
+export const SCENES = [
+  {
+    "id": "thu-1",
+    "no": 1,
+    "name": "Ảnh thử Insta360 X5 (1)",
+    "panorama": "assets/pano/thu-1.jpg",
+    "thumb": "assets/pano/thu-1-thumb.jpg",
+    "desc": "Ảnh chụp thử bằng Insta360 X5 ngày 30/11/2026 để kiểm tra chất lượng máy, chưa phải ảnh tại chùa.",
+    "plan": {
+      "x": 0,
+      "y": 0,
+      "offset": 0
+    },
+    "start": {
+      "yaw": -40,
+      "pitch": 0
+    },
+    "links": [
+      {
+        "to": "thu-2",
+        "yaw": -179
+      }
+    ],
+    "spots": []
+  },
+  {
+    "id": "thu-2",
+    "no": 2,
+    "name": "Ảnh thử Insta360 X5 (2)",
+    "panorama": "assets/pano/thu-2.jpg",
+    "thumb": "assets/pano/thu-2-thumb.jpg",
+    "desc": "Ảnh chụp thử thứ hai, cách ảnh thứ nhất vài bước, để thử mũi tên đi giữa hai điểm chụp.",
+    "plan": {
+      "x": 0,
+      "y": -2,
+      "offset": -62.5
+    },
+    "start": {
+      "yaw": 20,
+      "pitch": 0
+    },
+    "links": [
+      {
+        "to": "thu-1",
+        "yaw": 62.5
+      }
+    ],
+    "spots": []
+  }
+];
 
 export const PHOTOS = [
   {
@@ -208,11 +258,6 @@ export const PHOTOS = [
 ];
 
 export const PLAN = {
-  "view": {
-    "x": -9.0,
-    "y": -4.0,
-    "w": 18.0,
-    "h": 8.0
-  },
+  "view": { "x": -6, "y": -5, "w": 12, "h": 10 },
   "shapes": []
 };
