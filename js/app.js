@@ -72,7 +72,7 @@ function linkPlace(from, l, base) {
   const d = Math.max(0.8, Math.hypot(b.x - a.x, b.y - a.y));
   const low = Math.min(19, base / 2 - 9); // không đặt thấp hơn mép dưới khung nhìn
   const pitch = -Math.min(low, Math.max(7, toDeg(Math.atan2(CAM_H, d))));
-  return { pitch, flat: Math.min(0.6, Math.max(0.34, Math.sin(deg(-pitch)) * 1.55)), size: Math.min(1.12, Math.max(0.72, 1.28 - d * 0.045)) };
+  return { pitch, flat: Math.min(0.62, Math.max(0.42, Math.sin(deg(-pitch)) * 1.7)), size: Math.min(1.12, Math.max(0.72, 1.28 - d * 0.045)) };
 }
 function makeArrow(link) {
   const to = sceneById[link.nodeId], d = link.data;

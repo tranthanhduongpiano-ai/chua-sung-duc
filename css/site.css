@@ -470,8 +470,8 @@ footer.foot { background: var(--lac-950); padding: 56px var(--gut) calc(40px + m
 .go-floor { position: absolute; left: -48px; top: -48px; width: 96px; height: 96px; transform: scaleY(var(--flat, 0.45)); }
 .go-floor i { position: absolute; border-radius: 50%; box-sizing: border-box; }
 .go-floor .ring { inset: 17px; border: 3px solid #fff; background: rgba(10, 8, 6, 0.82); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4); animation: go-ring var(--beat) linear var(--wait, 0s) infinite; }
-.go-floor .dot { inset: 40px; background: #fff; opacity: 0.35; animation: go-dot var(--beat) linear var(--wait, 0s) infinite; }
-.go-floor .wave { inset: 17px; border: 2.5px solid #fff; opacity: 0; animation: go-wave var(--beat) linear var(--wait, 0s) infinite; }
+.go-floor .dot { inset: 40px; z-index: 2; background: #fff; opacity: 0.35; animation: go-dot var(--beat) linear var(--wait, 0s) infinite; }
+.go-floor .wave { inset: 17px; z-index: 1; border: 2.5px solid #fff; opacity: 0; animation: go-wave var(--beat) linear var(--wait, 0s) infinite; }
 .go-floor .w2 { animation-delay: calc(var(--wait, 0s) + 0.24s); }
 .go-floor .w3 { animation-delay: calc(var(--wait, 0s) + 0.48s); }
 .go-arrow { position: absolute; left: -10px; bottom: 0; width: 20px; height: 38px; overflow: visible; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55)); transform-origin: 50% 100%; animation: go-bob var(--beat) linear var(--wait, 0s) infinite; }
@@ -483,7 +483,6 @@ footer.foot { background: var(--lac-950); padding: 56px var(--gut) calc(40px + m
   font: 500 12.5px/1.25 var(--f-body); text-align: center; text-wrap: balance; transition: background 0.2s ease;
 }
 .go:hover .go-name, .go:focus-visible .go-name { background: var(--cinnabar); }
-.go:hover .ring, .go:focus-visible .ring { background: var(--cinnabar); }
 .go:active .go-in { scale: 0.96; }
 /* 0% mũi tên ở cao nhất, 45% đầu mũi chạm tâm vòng, rồi bật lên */
 @keyframes go-bob {
