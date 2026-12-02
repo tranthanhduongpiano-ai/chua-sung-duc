@@ -65,14 +65,29 @@ const panel = $("#t-panel");
 let viewer = null, markers = null, tour = null, autorotate = null;
 let started = false, currentId = FIRST, pendingSpot = null, panelKind = null, lightIndex = 0;
 
-function makeArrow() {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "tour-arrow";
-  b.setAttribute("aria-label", "Đi tới điểm chụp khác");
-  b.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">
-    <circle class="ring" cx="50" cy="50" r="44" fill="rgba(20,12,8,.55)" stroke="#fff" stroke-width="5"/>
-    <path d="M28 60 L50 36 L72 60" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// Điểm đi tới: vòng tròn nằm trên nền đúng phía điểm kế bên, mũi tên nhấp nhô chạm vào thì vòng lan như mặt nước.
+const CAM_H = 1.5; // chiều cao máy quay (mét), để tính vòng nằm xa hay gần trên nền
+function linkPlace(from, l, base) {
+  const a = from.plan, b = sceneById[l.to].plan;
+  const d = Math.max(0.8, Math.hypot(b.x - a.x, b.y - a.y));
+  const low = Math.min(19, base / 2 - 9); // không đặt thấp hơn mép dưới khung nhìn
+  const pitch = -Math.min(low, Math.max(7, toDeg(Math.atan2(CAM_H, d))));
+  return { pitch, flat: Math.min(0.6, Math.max(0.34, Math.sin(deg(-pitch)) * 1.55)), size: Math.min(1.12, Math.max(0.72, 1.28 - d * 0.045)) };
+}
+function makeArrow(link) {
+  const to = sceneById[link.nodeId], d = link.data;
+  const b = document.createElement("div");
+  b.className = "go";
+  b.setAttribute("role", "button");
+  b.setAttribute("tabindex", "0");
+  b.setAttribute("aria-label", `Đi tới: ${to.name}`);
+  b.style.setProperty("--flat", d.flat.toFixed(3));
+  b.style.setProperty("--size", d.size.toFixed(3));
+  b.style.setProperty("--wait", `${-(d.k * 0.37).toFixed(2)}s`);
+  b.innerHTML = `<div class="go-in">
+    <div class="go-floor"><i class="wave"></i><i class="wave w2"></i><i class="wave w3"></i><i class="ring"></i><i class="dot"></i></div>
+    <svg class="go-arrow" viewBox="-5 -5 99 187" aria-hidden="true"><path class="side" d="M23 0H67V88H89L44.5 177L0 88H23Z"/><path class="lit" d="M23 0H45V177L0 88H23Z"/><path class="edge" d="M23 0H67V88H89L44.5 177L0 88H23Z"/></svg>
+    <span class="go-name">${esc(to.name)}</span></div>`;
   return b;
 }
 
@@ -89,6 +104,9 @@ function makeMarker(sc, s) {
   };
 }
 
+// lúc tới nơi không ngước quá cao, để còn thấy vòng tròn đi tiếp trên nền
+const startPitch = (sc) => Math.min(sc.start.pitch, Math.max(0, fovFor().base / 2 - 22));
+
 function initViewer(startId) {
   const sc = sceneById[startId];
   const fov = fovFor();
@@ -97,17 +115,20 @@ function initViewer(startId) {
     panorama: panoSrc(n.panorama),
     thumbnail: n.thumb,
     name: n.name,
-    sphereCorrection: { pan: deg(n.pan) },
+    sphereCorrection: { pan: deg(-n.pan) },
     caption: `${SITE.name} · ${n.name}`,
-    links: n.links.map((l) => ({ nodeId: l.to, position: { yaw: deg(l.yaw), pitch: deg(-10) } })),
+    links: n.links.map((l, k) => {
+      const place = linkPlace(n, l, fov.base);
+      return { nodeId: l.to, position: { yaw: deg(l.yaw), pitch: deg(place.pitch) }, data: { ...place, k } };
+    }),
     markers: n.spots.map((s) => makeMarker(n, s)),
   }));
   viewer = new Viewer({
     container: $("#viewer"),
     navbar: false,
     defaultYaw: deg(sc.start.yaw),
-    defaultPitch: deg(sc.start.pitch),
-    sphereCorrection: { pan: deg(sc.pan) },
+    defaultPitch: deg(startPitch(sc)),
+    sphereCorrection: { pan: deg(-sc.pan) },
     minFov: MIN_FOV,
     maxFov: fov.max,
     defaultZoomLvl: zoomOf(fov.base, fov.max),
@@ -127,7 +148,7 @@ function initViewer(startId) {
       [AutorotatePlugin, { autostartDelay: null, autostartOnIdle: false, autorotateSpeed: "0.5rpm", autorotatePitch: null }],
       [VirtualTourPlugin, {
         positionMode: "manual",
-        renderMode: "3d",
+        renderMode: "2d",
         nodes,
         startNodeId: startId,
         preload: () => !LITE,
@@ -136,8 +157,8 @@ function initViewer(startId) {
           const p = viewer.getPosition();
           return { showLoader: true, effect: "fade", rotation: false, speed: 700, rotateTo: { yaw: p.yaw, pitch: Math.abs(p.pitch) > deg(25) ? 0 : p.pitch }, zoomTo: viewer.getZoomLevel() };
         },
-        arrowStyle: { element: makeArrow, size: { width: 70, height: 70 } },
-        getLinkTooltip: (content, link) => `Đi tới: ${esc(sceneById[link.nodeId]?.name ?? "")}`,
+        arrowStyle: { element: makeArrow, size: { width: 84, height: 84 } },
+        showLinkTooltip: false,
       }],
     ],
   });
@@ -231,12 +252,12 @@ function goScene(id, spot = null) {
   if (spot) pendingSpot = spot;
   if (id === currentId) {
     const s = sceneById[id].start;
-    viewer.animate({ yaw: deg(s.yaw), pitch: deg(s.pitch), speed: "6rpm" });
+    viewer.animate({ yaw: deg(s.yaw), pitch: deg(startPitch(sceneById[id])), speed: "6rpm" });
     if (pendingSpot) { const p = pendingSpot; pendingSpot = null; focusSpot(p); }
     return;
   }
   const s = sceneById[id].start;
-  tour.setCurrentNode(id, { rotateTo: { yaw: deg(s.yaw), pitch: deg(s.pitch) } }).catch(() => {});
+  tour.setCurrentNode(id, { rotateTo: { yaw: deg(s.yaw), pitch: deg(startPitch(sceneById[id])) } }).catch(() => {});
 }
 
 function focusSpot(spotId) {
@@ -369,9 +390,6 @@ function showStrip(on) {
   const strip = $("#t-strip");
   strip.hidden = !on;
   press("scenes", on);
-  // đẩy mũi tên dưới nền lên trên dải ảnh để không bị che
-  const arrows = $("#viewer .psv-virtual-tour-arrows");
-  if (arrows) arrows.style.marginBottom = on ? `${strip.offsetHeight + 16}px` : "";
 }
 function showMap(on) { $("#t-map").hidden = !on; press("map", on); }
 
@@ -544,6 +562,12 @@ app.addEventListener("click", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (app.hidden) return;
+  if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("go")) {
+    e.preventDefault();
+    const l = tour.getCurrentNode().links.find((x) => e.target.getAttribute("aria-label") === `Đi tới: ${sceneById[x.nodeId].name}`);
+    if (l) tour.setCurrentNode(l.nodeId, null, l);
+    return;
+  }
   if (!$("#t-light").hidden) {
     if (e.key === "Escape") closeLight();
     if (e.key === "ArrowRight") openLight(lightIndex + 1);
