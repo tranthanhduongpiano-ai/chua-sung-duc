@@ -22,6 +22,7 @@ TOUR 360° (ảnh Insta360 X5, 1/12/2026)
 - 163 điểm, 16 khu. Ảnh: assets/pano/p001.webp ... (8000 x 4000) và bản nhẹ cho điện thoại p001-m.webp (5760 x 2880).
 - Số trong tên file là thứ tự ảnh gốc (xếp theo tên file Insta360); số trên tour là thứ tự theo khu.
 - Chấm đỏ: 94 chú thích, ảnh cận cảnh ở assets/photo/ (tên.jpg và ảnh nhỏ tên-t.jpg). Bấm ảnh trong bảng để phóng to.
+- Góc nhìn: js/app.js, hàm fovFor (98 = góc ngang lúc mở, 110 = thu nhỏ hết cỡ). Đặt rộng hơn thì mép ảnh bị kéo cong, dễ chóng mặt.
 - Sơ đồ: nút "Toàn cảnh" / "Quanh đây". Dải "Cảnh 360°" chia theo khu.
 
 SỬA CHỮ

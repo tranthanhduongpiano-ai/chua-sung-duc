@@ -19,7 +19,26 @@ const panoSrc = (src) => (LITE ? src.replace(/\.(jpg|webp)$/, "-m.$1") : src);
 const full = (n) => (n.includes("/") ? n : `assets/photo/${n}.jpg`);
 const thumb = (n) => (n.includes("/") ? n : `assets/photo/${n}-t.jpg`);
 const areaById = Object.fromEntries(AREAS.map((a) => [a.id, a]));
+// Mỗi ảnh 360 chụp theo một hướng khác nhau. Xoay tất cả về chung một hướng (0 = từ cổng nhìn vào chánh điện)
+// để bước qua mũi tên thì vẫn nhìn về đúng phía cũ, không bị giật hướng.
+for (const sc of SCENES) {
+  const o = sc.plan.offset;
+  sc.pan = o;
+  sc.start.yaw += o;
+  for (const l of sc.links) l.yaw += o;
+  for (const m of sc.spots) m.yaw += o;
+  sc.plan.offset = 0;
+}
 const sceneById = Object.fromEntries(SCENES.map((s) => [s.id, s]));
+// Góc nhìn: giữ bề ngang khoảng 98 độ. Rộng hơn thì hai mép bị kéo dãn, xoay sẽ thấy cong và chóng mặt.
+const MIN_FOV = 30;
+function fovFor() {
+  const r = $("#viewer").getBoundingClientRect();
+  const a = (r.width || innerWidth) / (r.height || innerHeight);
+  const vertical = (h, lo, hi) => Math.min(hi, Math.max(lo, toDeg(2 * Math.atan(Math.tan(deg(h) / 2) / a))));
+  return { base: vertical(98, 40, 80), max: vertical(110, 46, 88) };
+}
+const zoomOf = (fov, max) => ((max - fov) / (max - MIN_FOV)) * 100;
 // điểm chụp mặc định của mỗi điểm thông tin: điểm chụp đầu tiên có nó
 const HOME_SCENE = {};
 for (const sc of SCENES) for (const s of sc.spots) HOME_SCENE[s.id] ??= sc.id;
@@ -72,11 +91,13 @@ function makeMarker(sc, s) {
 
 function initViewer(startId) {
   const sc = sceneById[startId];
+  const fov = fovFor();
   const nodes = SCENES.map((n) => ({
     id: n.id,
     panorama: panoSrc(n.panorama),
     thumbnail: n.thumb,
     name: n.name,
+    sphereCorrection: { pan: deg(n.pan) },
     caption: `${SITE.name} · ${n.name}`,
     links: n.links.map((l) => ({ nodeId: l.to, position: { yaw: deg(l.yaw), pitch: deg(-10) } })),
     markers: n.spots.map((s) => makeMarker(n, s)),
@@ -86,9 +107,12 @@ function initViewer(startId) {
     navbar: false,
     defaultYaw: deg(sc.start.yaw),
     defaultPitch: deg(sc.start.pitch),
-    defaultZoomLvl: 10,
-    minFov: 35,
-    maxFov: 100,
+    sphereCorrection: { pan: deg(sc.pan) },
+    minFov: MIN_FOV,
+    maxFov: fov.max,
+    defaultZoomLvl: zoomOf(fov.base, fov.max),
+    moveInertia: false, // kéo tới đâu ảnh theo tới đó, không trôi thêm
+    moveSpeed: 1.25,
     mousewheelCtrlKey: false,
     touchmoveTwoFingers: false,
     loadingTxt: "Đang tải ảnh 360°…",
@@ -100,14 +124,18 @@ function initViewer(startId) {
     },
     plugins: [
       [MarkersPlugin, {}],
-      [AutorotatePlugin, { autostartDelay: null, autostartOnIdle: false, autorotateSpeed: "0.8rpm", autorotatePitch: deg(4) }],
+      [AutorotatePlugin, { autostartDelay: null, autostartOnIdle: false, autorotateSpeed: "0.5rpm", autorotatePitch: null }],
       [VirtualTourPlugin, {
         positionMode: "manual",
         renderMode: "3d",
         nodes,
         startNodeId: startId,
         preload: () => !LITE,
-        transitionOptions: { showLoader: true, speed: "25rpm", effect: "fade", rotation: true },
+        // qua điểm khác: mờ dần tại chỗ, giữ nguyên hướng đang nhìn và độ phóng, máy quay không xoay
+        transitionOptions: () => {
+          const p = viewer.getPosition();
+          return { showLoader: true, effect: "fade", rotation: false, speed: 700, rotateTo: { yaw: p.yaw, pitch: Math.abs(p.pitch) > deg(25) ? 0 : p.pitch }, zoomTo: viewer.getZoomLevel() };
+        },
         arrowStyle: { element: makeArrow, size: { width: 70, height: 70 } },
         getLinkTooltip: (content, link) => `Đi tới: ${esc(sceneById[link.nodeId]?.name ?? "")}`,
       }],
@@ -123,6 +151,16 @@ function initViewer(startId) {
     if (pendingSpot) { const p = pendingSpot; pendingSpot = null; focusSpot(p); }
   });
   markers.addEventListener("select-marker", ({ marker }) => openSpot(marker.data.spot));
+  // xoay ngang/dọc máy hoặc đổi cỡ cửa sổ: tính lại góc nhìn (giữ nguyên nếu người xem đã tự phóng)
+  let fovNow = fov;
+  viewer.addEventListener("size-updated", () => {
+    const f = fovFor();
+    const asIs = Math.abs(viewer.state.vFov - fovNow.base) < 2;
+    const keep = viewer.state.vFov;
+    viewer.setOptions({ maxFov: f.max });
+    viewer.zoom(zoomOf(asIs ? f.base : Math.min(keep, f.max), f.max));
+    fovNow = f;
+  });
   viewer.addEventListener("position-updated", ({ position }) => paintCone(position.yaw));
   autorotate.addEventListener("autorotate", ({ autorotateEnabled }) => press("rotate", autorotateEnabled));
   viewer.addEventListener("ready", () => {
@@ -193,7 +231,7 @@ function goScene(id, spot = null) {
   if (spot) pendingSpot = spot;
   if (id === currentId) {
     const s = sceneById[id].start;
-    viewer.animate({ yaw: deg(s.yaw), pitch: deg(s.pitch), speed: "10rpm" });
+    viewer.animate({ yaw: deg(s.yaw), pitch: deg(s.pitch), speed: "6rpm" });
     if (pendingSpot) { const p = pendingSpot; pendingSpot = null; focusSpot(p); }
     return;
   }
@@ -209,9 +247,9 @@ function focusSpot(spotId) {
     if (!HOME_SCENE[spotId] || HOME_SCENE[spotId] === currentId) return openSpot(spotId);
     goScene(HOME_SCENE[spotId], spotId); return;
   }
-  const target = { yaw: deg(s.yaw), pitch: deg(s.pitch), zoom: 30 };
-  if (reduceMotion) { viewer.rotate(target); viewer.zoom(30); openSpot(spotId); return; }
-  viewer.animate({ ...target, speed: "8rpm" }).then(() => openSpot(spotId));
+  const target = { yaw: deg(s.yaw), pitch: deg(s.pitch) };
+  if (reduceMotion) { viewer.rotate(target); openSpot(spotId); return; }
+  viewer.animate({ ...target, speed: "6rpm" }).then(() => openSpot(spotId));
 }
 
 function paintScene() {
