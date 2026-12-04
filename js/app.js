@@ -2,6 +2,7 @@ import { Viewer } from "../lib/psv-core.js";
 import { MarkersPlugin } from "../lib/psv-markers-plugin.js";
 import { VirtualTourPlugin } from "../lib/psv-virtual-tour-plugin.js";
 import { AutorotatePlugin } from "../lib/psv-autorotate-plugin.js";
+import { makeDiem } from "./diem-di-toi.js";
 import { SITE, AREAS, SPOTS, SCENES, PHOTOS, PLAN } from "./data.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -25,7 +26,7 @@ for (const sc of SCENES) {
   const o = sc.plan.offset;
   sc.pan = o;
   sc.start.yaw += o;
-  for (const l of sc.links) l.yaw += o;
+  for (const l of sc.links) { l.yaw += o; if (l.at) l.at = [l.at[0] + o, l.at[1]]; }
   for (const m of sc.spots) m.yaw += o;
   sc.plan.offset = 0;
 }
@@ -65,30 +66,19 @@ const panel = $("#t-panel");
 let viewer = null, markers = null, tour = null, autorotate = null;
 let started = false, currentId = FIRST, pendingSpot = null, panelKind = null, lightIndex = 0;
 
-// Điểm đi tới: vòng tròn nằm trên nền đúng phía điểm kế bên, mũi tên nhấp nhô chạm vào thì vòng lan như mặt nước.
+// Điểm đi tới (mẫu "Vòng Thiền", xem diem-di-toi.js). Vị trí: l.at = [yaw, pitch] là chỗ đã chọn trên nền lối đi
+// (soạn ở cong-cu-ghep-360/v5-insta360/dat.json); không có thì tính theo hướng và khoảng cách tới điểm kế.
 const CAM_H = 1.5; // chiều cao máy quay (mét), để tính vòng nằm xa hay gần trên nền
-function linkPlace(from, l, base) {
+function linkPlace(from, l) {
   const a = from.plan, b = sceneById[l.to].plan;
   const d = Math.max(0.8, Math.hypot(b.x - a.x, b.y - a.y));
-  const low = Math.min(19, base / 2 - 9); // không đặt thấp hơn mép dưới khung nhìn
-  const pitch = -Math.min(low, Math.max(7, toDeg(Math.atan2(CAM_H, d))));
-  return { pitch, flat: Math.min(0.62, Math.max(0.42, Math.sin(deg(-pitch)) * 1.7)), size: Math.min(1.12, Math.max(0.72, 1.28 - d * 0.045)) };
+  const [yaw, pitch] = l.at || [l.yaw, -Math.min(19, Math.max(7, toDeg(Math.atan2(CAM_H, d))))];
+  const far = CAM_H / Math.tan(deg(-pitch)); // khoảng cách trên nền tại chỗ đặt vòng
+  return { yaw, pitch, flat: Math.min(0.62, Math.max(0.3, Math.sin(deg(-pitch)) * 1.35)), size: Math.min(1.15, Math.max(0.68, 1.28 - far * 0.055)) };
 }
 function makeArrow(link) {
-  const to = sceneById[link.nodeId], d = link.data;
-  const b = document.createElement("div");
-  b.className = "go";
-  b.setAttribute("role", "button");
-  b.setAttribute("tabindex", "0");
-  b.setAttribute("aria-label", `Đi tới: ${to.name}`);
-  b.style.setProperty("--flat", d.flat.toFixed(3));
-  b.style.setProperty("--size", d.size.toFixed(3));
-  b.style.setProperty("--wait", `${-(d.k * 0.37).toFixed(2)}s`);
-  b.innerHTML = `<div class="go-in">
-    <div class="go-floor"><i class="wave"></i><i class="wave w2"></i><i class="wave w3"></i><i class="ring"></i><i class="dot"></i></div>
-    <svg class="go-arrow" viewBox="-5 -5 99 187" aria-hidden="true"><path class="side" d="M23 0H67V88H89L44.5 177L0 88H23Z"/><path class="lit" d="M23 0H45V177L0 88H23Z"/><path class="edge" d="M23 0H67V88H89L44.5 177L0 88H23Z"/></svg>
-    <span class="go-name">${esc(to.name)}</span></div>`;
-  return b;
+  const d = link.data;
+  return makeDiem({ label: `Đi tới: ${sceneById[link.nodeId].name}`, flat: d.flat, size: d.size, wait: -d.k * 0.53 });
 }
 
 function makeMarker(sc, s) {
@@ -105,7 +95,7 @@ function makeMarker(sc, s) {
 }
 
 // lúc tới nơi không ngước quá cao, để còn thấy vòng tròn đi tiếp trên nền
-const startPitch = (sc) => Math.min(sc.start.pitch, Math.max(0, fovFor().base / 2 - 22));
+const startPitch = (sc) => Math.min(sc.start.pitch, Math.max(-4, fovFor().base / 2 - 36));
 
 function initViewer(startId) {
   const sc = sceneById[startId];
@@ -118,8 +108,8 @@ function initViewer(startId) {
     sphereCorrection: { pan: deg(-n.pan) },
     caption: `${SITE.name} · ${n.name}`,
     links: n.links.map((l, k) => {
-      const place = linkPlace(n, l, fov.base);
-      return { nodeId: l.to, position: { yaw: deg(l.yaw), pitch: deg(place.pitch) }, data: { ...place, k } };
+      const place = linkPlace(n, l);
+      return { nodeId: l.to, position: { yaw: deg(place.yaw), pitch: deg(place.pitch) }, data: { ...place, k } };
     }),
     markers: n.spots.map((s) => makeMarker(n, s)),
   }));
