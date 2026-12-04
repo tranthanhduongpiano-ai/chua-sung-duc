@@ -3,6 +3,7 @@ import { MarkersPlugin } from "../lib/psv-markers-plugin.js";
 import { VirtualTourPlugin } from "../lib/psv-virtual-tour-plugin.js";
 import { AutorotatePlugin } from "../lib/psv-autorotate-plugin.js";
 import { makeDiem } from "./diem-di-toi.js";
+import { senCheChan } from "./che-chan-may.js"; // đóa sen che chân máy ở đáy ảnh (Drake duyệt 4/12/2026), dùng chung 3 web chùa
 import { SITE, AREAS, SPOTS, SCENES, PHOTOS, PLAN } from "./data.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -111,7 +112,7 @@ function initViewer(startId) {
       const place = linkPlace(n, l);
       return { nodeId: l.to, position: { yaw: deg(place.yaw), pitch: deg(place.pitch) }, data: { ...place, k } };
     }),
-    markers: n.spots.map((s) => makeMarker(n, s)),
+    markers: [senCheChan("assets/img/sen-che-chan.webp"), ...n.spots.map((s) => makeMarker(n, s))],
   }));
   viewer = new Viewer({
     container: $("#viewer"),
@@ -161,7 +162,7 @@ function initViewer(startId) {
     paintScene();
     if (pendingSpot) { const p = pendingSpot; pendingSpot = null; focusSpot(p); }
   });
-  markers.addEventListener("select-marker", ({ marker }) => openSpot(marker.data.spot));
+  markers.addEventListener("select-marker", ({ marker }) => { if (marker.data?.spot) openSpot(marker.data.spot); });
   // xoay ngang/dọc máy hoặc đổi cỡ cửa sổ: tính lại góc nhìn (giữ nguyên nếu người xem đã tự phóng)
   let fovNow = fov;
   viewer.addEventListener("size-updated", () => {
