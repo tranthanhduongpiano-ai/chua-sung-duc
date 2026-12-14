@@ -12,11 +12,13 @@
      Chữ hiện dần (khoảng 3,8 giây) -> giữ yên HOLD mili giây -> kéo màn lên. */
   var SHOW = 3800, HOLD = 1600, LIFT = 1500;
   var lifted = false, t0 = 0, liftTimer = 0;
-  // lần thứ hai mở trang trong cùng phiên thì vào thẳng, không chiếu lại màn mở đầu
-  var seen = false;
-  // (trang giả lập điện thoại thì luôn chiếu, để xem như khách mới)
-  if (!/[?&]sim=/.test(location.search)) { try { seen = sessionStorage.getItem("sd-opening") === "1"; sessionStorage.setItem("sd-opening", "1"); } catch (e) {} }
-  var skipOpening = location.hash === "#tour" || seen;
+  // mỗi lần mở hoặc tải lại trang đều chiếu màn mở đầu (Drake yêu cầu 14/12/2026); chỉ bỏ qua khi vào thẳng tour (#tour)
+  var skipOpening = location.hash === "#tour";
+  if (!skipOpening) {
+    // tải lại trang thì về đầu trang, để sau màn mở đầu là ảnh bìa chứ không phải chỗ đang đọc dở
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    window.scrollTo(0, 0);
+  }
 
   function heroReady() {
     return new Promise(function (res) {
@@ -62,7 +64,7 @@
     // đợi phông chữ Hán tải xong (tối đa 1,2 giây) để chữ không bị nhảy phông giữa chừng
     var fontsP = d.fonts && d.fonts.load ? Promise.all([
       d.fonts.load('600 64px "Noto Serif TC"', "崇德寺"),
-      d.fonts.load('500 48px "Cormorant Garamond"', "Chùa Sùng Đức")
+      d.fonts.load('500 48px "Playfair Display"', "Chùa Sùng Đức")
     ]) : Promise.resolve();
     Promise.race([fontsP, new Promise(function (r) { setTimeout(r, 1200); })]).then(function () {
       requestAnimationFrame(start);
