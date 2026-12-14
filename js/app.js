@@ -394,8 +394,11 @@ function buildMap() {
   for (const s of PLAN.shapes) {
     if (s.type === "poly") svg += `<polygon class="${s.cls}" points="${s.pts.map(([x, y]) => `${x},${-y}`).join(" ")}" stroke-width="${0.12 * k}"/>`;
   }
+  for (const s of PLAN.shapes) {
+    if (s.type === "line") svg += `<line class="${s.cls}" x1="${s.pts[0][0]}" y1="${-s.pts[0][1]}" x2="${s.pts[1][0]}" y2="${-s.pts[1][1]}" stroke-width="${0.16 * k}"/>`;
+  }
   svg += `<g id="cone"><path class="cone" d="M0 0 L${-2.6 * k} ${-5.6 * k} A${6.2 * k} ${6.2 * k} 0 0 1 ${2.6 * k} ${-5.6 * k} Z"/></g>`;
-  for (const s of PLAN.shapes) if (s.type === "label" && (mapWide ? s.big : !s.big)) svg += `<text class="lm" x="${s.x}" y="${-s.y}" text-anchor="middle" font-size="${(mapWide ? 1.9 : 1) * k}">${esc(s.label)}</text>`;
+  for (const s of PLAN.shapes) if (s.type === "label" && (mapWide ? s.big : !s.big)) svg += `<text class="lm" x="${s.x}" y="${-s.y}" text-anchor="${s.anchor || "middle"}" font-size="${(mapWide ? 1.9 : 1) * k}">${esc(s.label)}</text>`;
   for (const sc of SCENES) {
     const on = sc.id === currentId;
     svg += `<g class="node${on ? " on" : ""}" data-node="${sc.id}" transform="translate(${sc.plan.x} ${-sc.plan.y})" role="button" aria-label="Đi tới điểm ${sc.no}: ${esc(sc.name)}">
