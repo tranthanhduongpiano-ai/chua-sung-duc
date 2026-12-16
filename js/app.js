@@ -88,7 +88,7 @@ function makeMarker(sc, s) {
   return {
     id: `${sc.id}__${s.id}`,
     position: { yaw: deg(s.yaw), pitch: deg(s.pitch) },
-    html: `<span class="spot${quiet}" role="button" aria-label="${esc(info.title)}"><span class="spot-dot">${icon("i")}</span><span class="spot-label">${esc(info.title)}</span></span>`,
+    html: `<span class="spot${quiet}" role="button" aria-label="${esc(info.title || info.kicker)}"><span class="spot-dot">${icon("i")}</span>${info.title ? `<span class="spot-label">${esc(info.title)}</span>` : ""}</span>`,
     anchor: "center center",
     zIndex: 20,
     data: { spot: s.id },
@@ -309,12 +309,31 @@ function openSpot(id) {
     ${more}
     <div class="in">
       <span class="kicker">${esc(s.kicker)}</span>
-      <h3>${esc(s.title)}</h3>
-      ${s.han ? `<p class="han" lang="zh-Hant">${esc(s.han)}</p>` : ""}
-      ${s.text.split("\n").map((t) => `<p>${esc(t)}</p>`).join("")}
+      ${s.title ? `<h3>${esc(s.title)}</h3>` : ""}
+      ${richText(s.text)}
       ${todo}
-      <div class="row"><button class="btn btn-red btn-sm" type="button" data-speak="${id}">${icon("sound")}Nghe thuyết minh</button></div>
+      ${s.title || s.text ? `<div class="row"><button class="btn btn-red btn-sm" type="button" data-speak="${id}">${icon("sound")}Nghe thuyết minh</button></div>` : ""}
     </div>`);
+}
+
+/* Nội dung dấu: dòng "# ..." là tiêu đề nhỏ; dòng "§Hán|phiên âm|nghĩa" là một khối chữ Hán */
+function richText(text) {
+  if (!text) return "";
+  return text.split("\n").map((t) => {
+    if (t.startsWith("# ")) return `<h5 class="sub">${esc(t.slice(2))}</h5>`;
+    if (t.startsWith("§")) {
+      const [han, am, nghia] = t.slice(1).split("|");
+      return `<div class="hb">${han ? `<p class="hb-han" lang="zh-Hant">${esc(han)}</p>` : ""}${am ? `<p class="hb-am">${esc(am)}</p>` : ""}${nghia ? `<p class="hb-nghia">${esc(nghia)}</p>` : ""}</div>`;
+    }
+    return `<p>${esc(t)}</p>`;
+  }).join("");
+}
+function plainText(text) {
+  return (text || "").split("\n").map((t) => {
+    if (t.startsWith("# ")) return t.slice(2) + ".";
+    if (t.startsWith("§")) { const [, am, nghia] = t.slice(1).split("|"); return [am, nghia].filter(Boolean).join(": ") + "."; }
+    return t;
+  }).join(" ");
 }
 
 function openIntro() {
@@ -350,7 +369,7 @@ function renderListPanel(kind) {
   const here = EMPTY ? [] : sc.spots.map((s) => s.id);
   const others = Object.keys(SPOTS).filter((id) => !here.includes(id));
   const item = (id) => `<li><button type="button" data-spot-go="${id}"><img src="${thumb(SPOTS[id].imgs[0].n)}" alt="" loading="lazy">
-    <span><b>${esc(SPOTS[id].title)}</b><small>${esc(SPOTS[id].kicker)}</small></span></button></li>`;
+    <span><b>${esc(SPOTS[id].title || "Ảnh")}</b><small>${esc(SPOTS[id].kicker)}</small></span></button></li>`;
   const html = `<div class="in">
     ${kind === "menu" ? `<h4>Các điểm chụp</h4>${sceneList()}` : ""}
     ${here.length ? `<h4>Điểm thông tin tại đây</h4><ul class="list">${here.map(item).join("")}</ul>` : ""}
@@ -437,7 +456,7 @@ function openLight(i = 0, set = lightSet, title = lightTitle) {
   img.src = p.src;
   img.alt = p.cap;
   $("#t-light header b").textContent = title;
-  $("#t-light-cap").textContent = set.length > 1 ? `${lightIndex + 1}/${set.length} · ${p.cap}` : p.cap;
+  $("#t-light-cap").textContent = set.length > 1 ? `${lightIndex + 1}/${set.length}${p.cap ? " · " + p.cap : ""}` : p.cap;
   const th = $("#t-light-thumbs");
   if (changed || !th.children.length) {
     th.innerHTML = set.length > 1 ? set.map((q, k) => `<button type="button" data-light="${k}" aria-label="${esc(q.cap)}"><img src="${q.thumb}" alt="" width="64" height="64" loading="lazy"></button>`).join("") : "";
@@ -488,7 +507,7 @@ async function speak(text) {
 function narrationFor() {
   if (panelKind === "spot") {
     const id = panel.querySelector("[data-speak]")?.dataset.speak;
-    if (id) return `${SPOTS[id].title}. ${SPOTS[id].text}`;
+    if (id) return `${SPOTS[id].title ? SPOTS[id].title + ". " : ""}${plainText(SPOTS[id].text)}`;
   }
   if (EMPTY) return `${SITE.name}. ${SITE.intro}`;
   const sc = sceneById[currentId];
