@@ -787,6 +787,19 @@ html[data-theme="giay"] .progress { background: rgba(36, 28, 22, 0.08); }
 .timeline li:nth-child(3)::before{background-image:url(../assets/img/sen3.webp)}
 .timeline li:nth-child(4)::before{background-image:url(../assets/img/sen4.webp)}
 .timeline li:nth-child(5)::before{background-image:url(../assets/img/sen5.webp)}
+/* sen nở dần trái sang phải khi cuộn tới: thân vàng kéo dài, từng bông vươn lên rồi nở */
+.js .timeline::before{transform:scaleX(0);transform-origin:left center;transition:transform 3.2s cubic-bezier(.45,.05,.35,1)}
+.js .timeline:has(li.on)::before{transform:scaleX(1)}
+.js .timeline li::before{opacity:0;transform:translateY(14px) scale(.3);transform-origin:50% 86%;filter:saturate(.4) brightness(.8);transition:opacity 1s ease,transform 1.6s cubic-bezier(.2,.8,.25,1.05),filter 1.8s ease}
+.js .timeline li.on::before{opacity:1;transform:none;filter:none}
+.js .timeline li:nth-child(1),.js .timeline li:nth-child(1)::before{transition-delay:.2s}
+.js .timeline li:nth-child(2),.js .timeline li:nth-child(2)::before{transition-delay:.85s}
+.js .timeline li:nth-child(3),.js .timeline li:nth-child(3)::before{transition-delay:1.5s}
+.js .timeline li:nth-child(4),.js .timeline li:nth-child(4)::before{transition-delay:2.15s}
+.js .timeline li:nth-child(5),.js .timeline li:nth-child(5)::before{transition-delay:2.8s}
+}
+@media (min-width:861px) and (prefers-reduced-motion:reduce){
+.js .timeline::before,.js .timeline li::before{transform:none!important;opacity:1!important;filter:none!important;transition:none!important}
 }
 /* 8. Kiến trúc: ảnh tượng Thiên Thủ, ba nếp nhà đè mờ lên chân ảnh */
 .arch-intro{margin-bottom:40px}
