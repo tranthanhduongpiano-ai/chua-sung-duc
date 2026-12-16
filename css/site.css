@@ -814,7 +814,13 @@ html[data-theme="giay"] .progress { background: rgba(36, 28, 22, 0.08); }
 }
 
 /* 16/12: còn 2 ảnh hiện vật, bỏ khung “Khi đến thăm chùa” */
-.relic-photos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:880px}
+/* 17/12: ảnh nội thất: ảnh chánh điện lớn bên trái, chuông và tượng Thích Ca cao bằng ảnh lớn bên phải */
+.relic-photos{grid-template-columns:2fr 1fr 1fr;max-width:1400px;align-items:stretch}
+.relic-photos .rp-lead .frame{aspect-ratio:4/3}
+.relic-photos .fig:not(.rp-lead) .frame{aspect-ratio:auto;height:100%}
+.relic-photos .fig:not(.rp-lead){display:flex;flex-direction:column}
+.relic-photos .frame img{width:100%;height:100%;object-fit:cover}
+@media (max-width:760px){.relic-photos{grid-template-columns:1fr 1fr}.relic-photos .rp-lead{grid-column:1/-1}.relic-photos .fig:not(.rp-lead) .frame{aspect-ratio:2/3;height:auto}}
 .values{grid-template-columns:1fr;max-width:860px}
 .enter .eyebrow::before{display:none}
 /* 16/12: giữa nút VR360 là bánh xe Pháp luân, xoay cùng chiều và cùng tốc độ với vòng chữ (26 giây một vòng) */

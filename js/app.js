@@ -234,7 +234,7 @@ function startTour(stopRotate = true) {
   else { ti.classList.add("out"); setTimeout(() => { ti.hidden = true; ti.classList.remove("out"); }, 340); }
   if (stopRotate) autorotate?.stop();
   showStrip(false);
-  if (innerWidth > 900) showMap(true);
+  // sơ đồ chỉ hiện khi khách bấm nút Sơ đồ (Drake 17/12)
 }
 
 function goScene(id, spot = null) {
