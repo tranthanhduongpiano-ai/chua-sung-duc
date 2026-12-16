@@ -210,7 +210,7 @@ function initEmpty() {
   $("#viewer").innerHTML = `<div class="v-empty" role="note">
     <svg aria-hidden="true"><use href="#i-360"/></svg>
     <b>Ảnh 360° đang được chụp lại</b>
-    <p>Tour sẽ có ảnh mới sau đợt chụp bằng máy ảnh 360. Trong lúc chờ, bạn vẫn xem được hiện vật, ảnh tư liệu và nghe thuyết minh.</p>
+    <p>Tour sẽ có ảnh mới sau đợt chụp bằng máy ảnh 360. Trong lúc chờ, bạn vẫn xem được hiện vật và ảnh tư liệu.</p>
   </div>`;
   buildStrip();
   buildMap();
@@ -218,7 +218,6 @@ function initEmpty() {
 }
 
 function closeTour() {
-  stopSpeech();
   closePanel();
   closeLight();
   if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
@@ -312,7 +311,6 @@ function openSpot(id) {
       ${s.title ? `<h3>${esc(s.title)}</h3>` : ""}
       ${richText(s.text)}
       ${todo}
-      ${s.title || s.text ? `<div class="row"><button class="btn btn-red btn-sm" type="button" data-speak="${id}">${icon("sound")}Nghe thuyết minh</button></div>` : ""}
     </div>`);
 }
 
@@ -327,13 +325,6 @@ function richText(text) {
     }
     return `<p>${esc(t)}</p>`;
   }).join("");
-}
-function plainText(text) {
-  return (text || "").split("\n").map((t) => {
-    if (t.startsWith("# ")) return t.slice(2) + ".";
-    if (t.startsWith("§")) { const [, am, nghia] = t.slice(1).split("|"); return [am, nghia].filter(Boolean).join(": ") + "."; }
-    return t;
-  }).join(" ");
 }
 
 function openIntro() {
@@ -476,44 +467,6 @@ function openShots(id, k) {
 }
 function closeLight() { $("#t-light").hidden = true; press("photos", false); }
 
-/* ---------- thuyết minh (giọng đọc của máy) ---------- */
-let speaking = false;
-function stopSpeech() {
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
-  speaking = false;
-  press("voice", false);
-}
-function getViVoice() {
-  return new Promise((resolve) => {
-    const pick = () => speechSynthesis.getVoices().find((v) => /^vi/i.test(v.lang));
-    const v = pick();
-    if (v || speechSynthesis.getVoices().length) return resolve(v || null);
-    speechSynthesis.addEventListener("voiceschanged", () => resolve(pick() || null), { once: true });
-    setTimeout(() => resolve(pick() || null), 1200);
-  });
-}
-async function speak(text) {
-  if (!("speechSynthesis" in window)) { toast("Trình duyệt này không hỗ trợ đọc thuyết minh."); return; }
-  stopSpeech();
-  const voice = await getViVoice();
-  if (!voice) { toast("Thiết bị này chưa có giọng đọc tiếng Việt. Bản chính thức sẽ dùng file ghi âm thuyết minh."); return; }
-  const u = new SpeechSynthesisUtterance(text);
-  u.voice = voice; u.lang = voice.lang; u.rate = 0.95;
-  u.onend = u.onerror = () => { speaking = false; press("voice", false); };
-  speechSynthesis.speak(u);
-  speaking = true;
-  press("voice", true);
-}
-function narrationFor() {
-  if (panelKind === "spot") {
-    const id = panel.querySelector("[data-speak]")?.dataset.speak;
-    if (id) return `${SPOTS[id].title ? SPOTS[id].title + ". " : ""}${plainText(SPOTS[id].text)}`;
-  }
-  if (EMPTY) return `${SITE.name}. ${SITE.intro}`;
-  const sc = sceneById[currentId];
-  return `${SITE.name}. Điểm ${sc.no}, ${sc.name}. ${sc.desc}`;
-}
-
 /* ---------- tiện ích ---------- */
 function press(act, on) {
   const b = $(`.rb[data-act="${act}"]`);
@@ -552,8 +505,6 @@ app.addEventListener("click", (e) => {
   if (sg) { started || startTour(); if (panelKind && panelKind !== "spot") closePanel(); if (innerWidth <= 640) showStrip(false); return goScene(sg.dataset.sceneGo); }
   const sp = t.closest("[data-spot-go]");
   if (sp) { closePanel(); return focusSpot(sp.dataset.spotGo); }
-  const spk = t.closest("[data-speak]");
-  if (spk) return speaking ? stopSpeech() : speak(narrationFor());
   const rb = t.closest(".rb");
   if (rb) {
     if (!started) startTour();
@@ -564,7 +515,6 @@ app.addEventListener("click", (e) => {
       case "spots": return on ? closePanel() : renderListPanel("spots");
       case "photos": return on ? closeLight() : openLight(lightSet === PHOTOS ? lightIndex : 0, PHOTOS, "Ảnh tư liệu");
       case "map": return showMap(!on);
-      case "voice": return speaking ? stopSpeech() : speak(narrationFor());
       case "rotate": return EMPTY ? toast("Chưa có ảnh 360° để tự xoay.") : autorotate?.toggle();
       case "full":
         if (document.fullscreenElement) return document.exitFullscreen().catch(() => {});
