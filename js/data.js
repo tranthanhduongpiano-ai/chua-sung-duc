@@ -258,7 +258,7 @@ export const PHOTOS = [
 {"src":"assets/photo/hp-dai-hung.jpg","thumb":"assets/photo/hp-dai-hung-t.jpg","cap":"Hoành phi Đại hùng bảo điện (1923)"},
 {"src":"assets/photo/quan-am-go-2.jpg","thumb":"assets/photo/quan-am-go-2-t.jpg","cap":"Bồ Tát Quán Thế Âm"},
 {"src":"assets/photo/dia-tang.jpg","thumb":"assets/photo/dia-tang-t.jpg","cap":"Bồ Tát Địa Tạng Vương"},
-{"src":"assets/photo/diem-vuong-do.jpg","thumb":"assets/photo/diem-vuong-do-t.jpg","cap":"Diêm Vương áo đỏ và hai phán quan"},
+{"src":"assets/photo/diem-vuong-do.jpg","thumb":"assets/photo/diem-vuong-do-t.jpg","cap":""},
 {"src":"assets/photo/ban-to.jpg","thumb":"assets/photo/ban-to-t.jpg","cap":"Bàn thờ Tổ"},
 {"src":"assets/photo/hp-bat-nha.jpg","thumb":"assets/photo/hp-bat-nha-t.jpg","cap":"Hoành phi Bát nhã đường (1923)"},
 {"src":"assets/photo/dat-ma.jpg","thumb":"assets/photo/dat-ma-t.jpg","cap":"Tượng gỗ giữa Tổ đường"},
