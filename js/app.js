@@ -307,7 +307,7 @@ function openSpot(id) {
     <button class="ph${shots[0].tall ? " tall" : ""}" type="button" data-shot="0" data-of="${id}" aria-label="Phóng to ảnh ${esc(s.title)}"><img src="${full(shots[0].n)}" alt="${esc(shots[0].cap || s.title)}"><span class="zoom">${icon("image")}Phóng to</span></button>
     ${more}
     <div class="in">
-      <span class="kicker">${esc(s.kicker)}</span>
+      ${s.kicker ? `<span class="kicker">${esc(s.kicker)}</span>` : ""}
       ${s.title ? `<h3>${esc(s.title)}</h3>` : ""}
       ${richText(s.text)}
       ${todo}
