@@ -445,12 +445,12 @@ function openLight(i = 0, set = lightSet, title = lightTitle) {
   const p = set[lightIndex];
   const img = $("#t-light-img");
   img.src = p.src;
-  img.alt = p.cap;
+  img.alt = p.cap || title;
   $("#t-light header b").textContent = title;
   $("#t-light-cap").textContent = set.length > 1 ? `${lightIndex + 1}/${set.length}${p.cap ? " · " + p.cap : ""}` : p.cap;
   const th = $("#t-light-thumbs");
   if (changed || !th.children.length) {
-    th.innerHTML = set.length > 1 ? set.map((q, k) => `<button type="button" data-light="${k}" aria-label="${esc(q.cap)}"><img src="${q.thumb}" alt="" width="64" height="64" loading="lazy"></button>`).join("") : "";
+    th.innerHTML = set.length > 1 ? set.map((q, k) => `<button type="button" data-light="${k}" aria-label="${esc(q.cap || `Ảnh ${k + 1}`)}"><img src="${q.thumb}" alt="" width="64" height="64" loading="lazy"></button>`).join("") : "";
   }
   $$("button", th).forEach((b) => b.setAttribute("aria-current", String(Number(b.dataset.light) === lightIndex)));
   const onB = $('[aria-current="true"]', th);

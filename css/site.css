@@ -316,6 +316,7 @@ button { font: inherit; color: inherit; }
 
 /* hiện vật */
 .relics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); max-width: 1280px; align-items: start; }
+@media (max-width: 860px) { .relics { grid-template-columns: 1fr; } } /* màn hẹp: chữ và danh sách hiện vật xếp dọc như các mục khác */
 .relic-list { list-style: none; margin: 0; padding: 0; counter-reset: r; border-top: 1px solid var(--ivory-14); }
 .relic-list li { counter-increment: r; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 20px 0; border-bottom: 1px solid var(--ivory-14); }
 .relic-list li::before { content: counter(r, decimal-leading-zero); font-family: var(--f-display); font-style: italic; color: var(--gold); }
