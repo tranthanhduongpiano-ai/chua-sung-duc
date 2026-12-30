@@ -84,7 +84,9 @@ function makeArrow(link) {
 
 function makeMarker(sc, s) {
   const info = SPOTS[s.id];
-  const quiet = sc.spots.length > 6 ? " quiet" : ""; // nhiều chấm: chỉ hiện tên khi rê chuột
+  // nhiều chấm, hoặc có hai chấm sát nhau (nhãn sẽ bị chấm kia che): chỉ hiện tên khi rê chuột
+  const sat = sc.spots.some((p) => p.id !== s.id && Math.abs(p.pitch - s.pitch) < 12 && Math.abs(((p.yaw - s.yaw + 540) % 360) - 180) * Math.cos(deg(s.pitch)) < 24);
+  const quiet = sc.spots.length > 6 || sat ? " quiet" : "";
   return {
     id: `${sc.id}__${s.id}`,
     position: { yaw: deg(s.yaw), pitch: deg(s.pitch) },

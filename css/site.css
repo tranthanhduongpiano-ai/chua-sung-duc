@@ -446,19 +446,19 @@ footer.foot { background: var(--lac-950); padding: 56px var(--gut) calc(40px + m
 .rb[aria-pressed="true"] { color: var(--ivory); }
 @media (max-width: 560px) { .rb { width: 58px; } .rb i { width: 34px; height: 34px; } }
 
-.spot { position: relative; width: 34px; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; display: block; }
+.spot { position: relative; width: 58px; height: 58px; border: 0; padding: 0; background: none; cursor: pointer; display: block; }
 .spot-dot {
   position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center;
-  background: var(--cinnabar); color: #fff; border: 2px solid var(--gold-hi); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  background: #c4160c; color: #fff; border: 3.5px solid #f2cf7a; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55), 0 4px 16px rgba(0, 0, 0, 0.75);
 }
-.spot-dot svg { width: 16px; height: 16px; }
-.spot::before { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid rgba(var(--rgb-gold-hi), 0.9); animation: pulse 2.2s ease-out infinite; }
+.spot-dot svg { width: 36px; height: 36px; }
+.spot::before { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 2.5px solid #f2cf7a; animation: pulse 2.2s ease-out infinite; }
 @keyframes pulse { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .spot::before { animation: none; opacity: 0.6; } }
 .spot-label {
-  position: absolute; left: 40px; top: 50%; transform: translateY(-50%); white-space: nowrap;
-  padding: 4px 12px; border-radius: 999px; background: rgba(var(--rgb-900), 0.88); color: var(--ivory); border: 1px solid var(--gold-dim);
-  font: 500 12.5px/1.2 var(--f-body); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  position: absolute; left: 68px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+  padding: 6px 14px; border-radius: 999px; background: rgba(var(--rgb-900), 0.88); color: var(--ivory); border: 1px solid var(--gold-dim);
+  font: 600 16px/1.2 var(--f-body); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 .spot:hover .spot-dot { transform: scale(1.08); }
 .spot.quiet .spot-label { opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
