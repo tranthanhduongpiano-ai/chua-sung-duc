@@ -19,7 +19,7 @@
     const bat = dangKeu();
     for (const b of nuts) {
       if (!b.isConnected) { nuts.delete(b); continue; }
-      const s = en() ? (bat ? "Turn background music off" : "Turn background music on") : (bat ? "Tắt nhạc nền" : "Bật nhạc nền");
+      const s = en() && !b.classList.contains("trong-tour") ? (bat ? "Turn background music off" : "Turn background music on") : (bat ? "Tắt nhạc nền" : "Bật nhạc nền");
       b.setAttribute("aria-pressed", bat); b.setAttribute("aria-label", s); b.title = s;
     }
   }
@@ -60,6 +60,7 @@
   addEventListener("pageshow", (e) => { if (e.persisted && ctx) { if (kho.doc().bat) mo(); else { bat = false; ve(); } } });
   document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) { luu(); ctx.suspend(); } else if (bat) ctx.resume(); });
 
+  document.addEventListener("doi-ngon-ngu", ve);
   if (!C) return;
   if (!("chiTour" in d)) nut(document.body, false);
   const T = d.tour && document.querySelector(d.tour);
