@@ -843,3 +843,6 @@ html[data-theme="giay"] .progress { background: rgba(36, 28, 22, 0.08); }
 .lang button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px}
 @media (max-width:900px){.lang{margin-left:auto}.topbar .vr-pill{margin-left:0}}
 @media (max-width:520px){.lang button[aria-pressed=true]{display:none}.topbar .brand b{font-size:.98rem;letter-spacing:.02em;white-space:nowrap}}
+
+/* không hiện vòng chờ khi tải ảnh 360: ảnh cũ giữ nguyên tới khi ảnh mới sẵn sàng rồi tan dần */
+.psv-loader-container { display: none !important; }

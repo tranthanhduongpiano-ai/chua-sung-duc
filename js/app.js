@@ -129,7 +129,6 @@ function initViewer(startId) {
     moveSpeed: 1.25,
     mousewheelCtrlKey: false,
     touchmoveTwoFingers: false,
-    loadingTxt: "Đang tải ảnh 360°…",
     lang: {
       loadError: "Không tải được ảnh 360°.",
       webglError: "Trình duyệt này không hỗ trợ WebGL.",
@@ -148,7 +147,7 @@ function initViewer(startId) {
         // qua điểm khác: mờ dần tại chỗ, giữ nguyên hướng đang nhìn và độ phóng, máy quay không xoay
         transitionOptions: () => {
           const p = viewer.getPosition();
-          return { showLoader: true, effect: "fade", rotation: false, speed: 700, rotateTo: { yaw: p.yaw, pitch: Math.abs(p.pitch) > deg(25) ? 0 : p.pitch }, zoomTo: viewer.getZoomLevel() };
+          return { showLoader: false, effect: "fade", rotation: false, speed: 1000, rotateTo: { yaw: p.yaw, pitch: Math.abs(p.pitch) > deg(25) ? 0 : p.pitch }, zoomTo: viewer.getZoomLevel() };
         },
         arrowStyle: { element: makeArrow, size: { width: 84, height: 84 } },
         showLinkTooltip: false,
